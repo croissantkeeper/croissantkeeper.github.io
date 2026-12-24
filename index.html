@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ying Cai</title>
+  <meta name="description" content="Ying Cai, Ph.D. student in Geography at Texas A&amp;M University, studying human mobility and activity under extreme weather.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%232a2723' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f3eee0'/%3E%3Cellipse cx='16' cy='16' rx='6' ry='13' stroke-width='1'/%3E%3Cpath d='M3 16h26' stroke-width='1'/%3E%3Ccircle cx='20' cy='11' r='3.5' fill='%23c4473a' stroke='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Brand icons, reused below with <use href="#i-..."> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+</svg>
+
+<!-- ===== Hero drawing: the earth (space) zooms into one place (red star), where
+     people move around a city while extreme weather (hatched) blocks part of it.
+     Gold = one person's trajectory; dots = GPS pings, added by sketch.js ===== -->
+<svg class="hero" viewBox="0 0 720 404" role="img" aria-label="A hand-drawn globe zooming into a city map, where people's trajectories bend around an area hit by extreme weather">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M0 0v6" stroke="var(--red)" stroke-width="1"/>
+    </pattern>
+    <clipPath id="mapclip"><rect x="132" y="234" width="456" height="156"/></clipPath>
+  </defs>
+
+  <!-- earth -->
+  <g class="sketch rough">
+    <path d="M376.6 43.2 A64 64 0 1 1 338.1 44.9" stroke-width="5" stroke-dasharray="3 1.6" opacity=".88"/>
+    <path d="M382 39 l7 -6" stroke-width="2"/>
+    <g stroke-width=".9" opacity=".45">
+      <ellipse cx="360" cy="105" rx="24" ry="62"/>
+      <ellipse cx="360" cy="105" rx="48" ry="62"/>
+      <ellipse cx="360" cy="85" rx="58" ry="8"/>
+      <ellipse cx="360" cy="126" rx="58" ry="8"/>
+    </g>
+  </g>
+  <text x="252" y="52" font-size="10" fill="var(--muted)">space</text>
+
+  <!-- place -->
+  <g stroke="var(--red)" stroke-width="1.4" stroke-linecap="round">
+    <path d="M380 72v16M372 80h16M374.3 74.3l11.4 11.4M385.7 74.3l-11.4 11.4"/>
+  </g>
+  <path d="M388 78 C405 74 420 72 436 72" stroke="var(--muted)" stroke-width=".6" fill="none" stroke-dasharray="2 3"/>
+  <text x="440" y="70" font-size="10" fill="var(--red)">place</text>
+  <text x="440" y="83" font-size="9.5" fill="var(--muted)">college station, tx</text>
+  <text x="440" y="96" font-size="9.5" fill="var(--muted)">30.62&#176;n 96.34&#176;w</text>
+
+  <!-- zoom from the star down to a map of the place -->
+  <circle cx="380" cy="80" r="9" fill="none" stroke="var(--muted)" stroke-width=".7" stroke-dasharray="2 2"/>
+  <path d="M373 87 L134 234 M387 87 L586 234" stroke="var(--muted)" stroke-width=".6" stroke-dasharray="2 4" fill="none"/>
+
+  <!-- the map -->
+  <g class="sketch rough">
+    <path d="M132 234 L588 233 L589 390 L131 391 Z" stroke-width="1.3"/>
+  </g>
+  <g clip-path="url(#mapclip)">
+    <!-- streets -->
+    <g stroke="var(--muted)" stroke-width=".7" opacity=".55" fill="none">
+      <path d="M132 268 C260 266 420 271 588 268"/>
+      <path d="M132 312 C250 314 430 309 588 312"/>
+      <path d="M132 357 C270 355 440 360 588 356"/>
+      <path d="M198 234 C200 290 196 340 199 391"/>
+      <path d="M292 234 C290 300 294 340 291 391"/>
+      <path d="M402 234 C404 290 400 350 403 391"/>
+      <path d="M500 234 C498 300 502 340 499 391"/>
+    </g>
+    <!-- river -->
+    <path d="M132 336 C210 310 280 382 372 350 S 520 306 588 326" stroke="var(--blue)" stroke-width="1.4" fill="none" opacity=".7"/>
+    <!-- extreme weather: the hatched area -->
+    <path d="M178 318 C190 288 262 284 300 300 S 338 352 316 372 S 214 386 190 366 S 170 334 178 318 Z" fill="url(#hatch)" opacity=".38" stroke="var(--red)" stroke-width=".8" stroke-dasharray="3 3"/>
+    <text x="186" y="300" font-size="9" fill="var(--red)">extreme weather</text>
+
+    <!-- other people's trajectories (pings added by sketch.js) -->
+    <g fill="none" stroke="var(--ink)" stroke-width=".6" opacity=".5">
+      <path class="ping-path" d="M150 252 C220 256 300 258 362 262 S 432 286 452 302 S 522 360 566 374"/>
+      <path class="ping-path" d="M570 300 C548 290 522 280 506 248"/>
+      <path class="ping-path" d="M474 372 C424 372 384 360 326 345"/>
+    </g>
+    <path d="M318 340l7 7M325 340l-7 7" stroke="var(--ink)" stroke-width="1.1" opacity=".7"/>
+
+    <!-- one person's trajectory, from home out of harm's way to a shelter -->
+    <path class="ping-path" d="M244 342 C268 336 284 322 292 302 S 330 272 384 270 S 470 266 522 258" stroke="var(--gold)" stroke-width="1.6" fill="none"/>
+    <circle cx="244" cy="342" r="3.2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>
+    <text x="226" y="360" font-size="9" fill="var(--ink)">home</text>
+    <circle cx="384" cy="270" r="2.4" fill="var(--gold)"/>
+    <path d="M516 262 l6 -10 6 10 z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>
+    <text x="532" y="262" font-size="9" fill="var(--ink)">shelter</text>
+    <text x="410" y="258" font-size="9.5" fill="var(--gold)">mobility</text>
+  </g>
+</svg>
+
+<h1 id="home">Ying Cai</h1>
+<p class="tagline">ph.d. student &middot; geography &middot; texas a&amp;m university</p>
+
+<!-- ===== Trail: the mobility path as page navigation (trail.js moves the dot) ===== -->
+<nav class="trail" aria-label="Page sections">
+  <svg class="trail-map" viewBox="0 0 40 300" aria-hidden="true">
+    <path class="trail-path ping-path" d="M14 12C14 45 34 65 26 104S4 160 12 196S30 255 24 288" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/>
+    <path class="trail-walked rough" d="M14 12C14 45 34 65 26 104S4 160 12 196S30 255 24 288" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round"/>
+    <g class="sketch" stroke-width="1.2" style="fill:var(--paper)">
+      <circle cx="14" cy="12" r="4"/><circle cx="26" cy="104" r="3.2"/><circle cx="12" cy="196" r="3.2"/><path d="M24 281l6 11H18z"/>
+    </g>
+    <circle class="trail-dot" cx="14" cy="12" r="3.4" fill="var(--red)"/>
+  </svg>
+  <a href="#home" data-y="12" style="--y:12px"><span>home</span></a>
+  <a href="#news" data-y="104" style="--y:104px"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><circle cx="14" cy="14" r="10"/><path d="M14 6l2.4 8H11.6z" stroke="var(--red)"/><path d="M14 22l-2.4-8h4.8z"/><path d="M14 2.5v2M14 23.5v2M2.5 14h2M23.5 14h2" stroke-width=".9"/></svg><span>news</span></a>
+  <a href="#publications" data-y="196" style="--y:196px"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.1"><path d="M4 15c1-7 8-11 14-9s8 9 4 13-12 5-15 2-3-4-3-6z"/><path d="M8.5 15c.5-4 5-6.5 8.5-5.5s4.5 5 2 7.5-7 3-9 1.5-1.8-2-1.5-3.5z"/><path d="M12.5 14.5c.4-1.6 2.4-2.6 3.8-2s1.6 2.4.4 3.2-3.4.8-4-.2-.3-.6-.2-1z" stroke="var(--red)"/></svg><span>publications</span></a>
+  <a href="#notes" data-y="288" style="--y:288px"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><path d="M4 7l6-2 8 3 6-2v15l-6 2-8-3-6 2z"/><path d="M10 5v15M18 8v15" opacity=".5"/><path d="M7 15c3-1 4 2 7 1s3-3 6-2" stroke="var(--gold)" stroke-dasharray="1.5 2"/><circle cx="20" cy="14" r="1.6" stroke="var(--red)"/></svg><span>notes</span></a>
+</nav>
+
+<!-- ===== Bio ===== -->
+<p>
+  I am a Ph.D. student in the Department of Geography at Texas A&amp;M University,
+  advised by Dr. Heng Cai in the <a href="https://www.cityanalytics.info/">City Analytics &amp; Informatics Lab</a>.
+</p>
+<p>
+  My research focuses on human activity under extreme weather: how heatwaves, floods,
+  hurricanes and other extremes change where people go and what they do, and who is
+  most affected. I use GeoAI and large-scale human mobility data to measure these
+  behavioral responses across places and populations.
+</p>
+<p>
+  Before my Ph.D., I worked on food systems and greenhouse gas mitigation. I received my
+  M.S. in Environmental Science (2026) from the
+  <a href="http://english.igsnrr.cas.cn/">Institute of Geographic Sciences and Natural Resources Research,
+  Chinese Academy of Sciences</a>, advised by Prof. Fan Zhang, and my B.S. in
+  Physical Geography and Resources and Environment (2023) from
+  <a href="https://english.bjfu.edu.cn/">Beijing Forestry University</a>.
+  My CV is <a href="cv.pdf">here</a>.
+</p>
+
+<p>
+  Email: <span id="email">caiying2001 at tamu dot edu</span><br>
+  Office: CSA 205B, College Station, TX
+</p>
+<p class="links">
+  <a href="https://scholar.google.com/citations?user=ynff0gkAAAAJ"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</a>
+  <a href="https://github.com/croissantkeeper"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+  <a href="https://www.linkedin.com/in/ying-c-2020952a6/"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+</p>
+
+<!-- divider: a river, and a path that finds the bridge -->
+<svg class="divider" viewBox="0 0 360 56" aria-hidden="true">
+  <g class="rough" fill="none" stroke-linecap="round">
+    <path d="M4 30C40 10 66 14 92 28S150 48 180 30S240 8 270 24S326 46 356 28" stroke="var(--blue)" stroke-width="1.6"/>
+    <path d="M58 4C62 10 72 12 78 21" stroke="var(--blue)" stroke-width="1" opacity=".7"/>
+    <path d="M150 55C166 54 174 48 177 40L183 20C187 9 200 5 216 3" stroke="var(--gold)" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <path d="M172 37L178 18M182 41L188 22" stroke="var(--ink)" stroke-width="1.2"/>
+  </g>
+</svg>
+
+<!-- ===== News: newest first; keep 3-6 items and drop old ones ===== -->
+<h2 id="news"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><circle cx="14" cy="14" r="10"/><path d="M14 6l2.4 8H11.6z" stroke="var(--red)"/><path d="M14 22l-2.4-8h4.8z"/><path d="M14 2.5v2M14 23.5v2M2.5 14h2M23.5 14h2" stroke-width=".9"/></svg>news</h2>
+<ul class="news">
+  <li><span class="date">Nov 2026</span>Received the Department of Geography Travel Grant, Texas A&amp;M University.</li>
+  <li><span class="date">Sep 2026</span>Started my Ph.D. at Texas A&amp;M, joining the City Analytics &amp; Informatics Lab.</li>
+  <li><span class="date">Aug 2026</span>Paper accepted in <i>Environmental Challenges</i>: <a href="https://doi.org/10.1016/j.envc.2026.101614">a STIRPAT&ndash;RF framework for GHG emissions in China&rsquo;s AFOLU sector</a>.</li>
+  <li><span class="date">Aug 2026</span>Co-authored paper accepted in <i>Environmental Impact Assessment Review</i>: <a href="https://doi.org/10.1016/j.eiar.2026.108685">synergistic management of nitrogen budgets and non-CO<sub>2</sub> greenhouse gas emissions in China&rsquo;s livestock sector</a>.</li>
+  <li><span class="date">Jun 2026</span>Completed my M.S. at the Chinese Academy of Sciences.</li>
+</ul>
+
+<!-- divider: contour lines around two hills -->
+<svg class="divider" viewBox="0 0 360 66" aria-hidden="true">
+  <path class="sketch rough" d="M41.6 35.5Q42.0 35.0 43.4 33.5Q44.9 32.0 46.4 30.6Q48.0 29.2 49.9 27.6Q51.8 26.0 53.2 25.0Q54.5 24.0 56.3 23.0Q58.0 22.0 60.5 21.0Q62.9 20.0 65.5 19.3Q68.0 18.6 70.0 18.3Q72.0 17.9 75.0 17.5Q78.0 17.0 81.0 16.7Q84.0 16.3 86.0 16.0Q88.0 15.8 91.0 15.3Q94.0 14.9 96.9 14.4Q99.8 14.0 101.9 13.6Q104.0 13.2 107.0 12.7Q110.0 12.1 112.0 11.8Q114.0 11.4 117.0 11.0Q120.0 10.6 123.0 10.3Q126.0 10.0 128.0 9.9Q130.0 9.7 133.0 9.5Q136.0 9.4 139.0 9.2Q142.0 9.1 145.0 9.0Q148.0 8.9 151.0 8.9Q154.0 8.8 157.0 8.8Q160.0 8.7 163.0 8.7Q166.0 8.6 169.0 8.6Q172.0 8.6 175.0 8.6Q178.0 8.6 181.0 8.6Q184.0 8.6 187.0 8.7Q190.0 8.8 193.0 8.9Q196.0 9.0 199.0 9.1Q202.0 9.2 205.0 9.3Q208.0 9.4 211.0 9.5Q214.0 9.6 217.0 9.8Q220.0 9.9 222.0 10.0Q224.0 10.1 227.0 10.3Q230.0 10.5 233.0 10.8Q236.0 11.0 239.0 11.4Q242.0 11.9 244.0 12.2Q246.0 12.5 249.0 13.1Q252.0 13.8 254.0 14.2Q256.0 14.7 258.4 15.4Q260.8 16.0 263.4 16.6Q266.0 17.3 268.0 17.8Q270.0 18.3 273.0 19.1Q276.0 19.8 278.0 20.3Q280.0 20.8 282.1 21.4Q284.2 22.0 287.0 23.0Q289.7 24.0 291.5 25.0Q293.2 26.0 294.6 27.8Q296.0 29.6 296.2 31.8Q296.4 34.0 295.5 36.0Q294.6 38.0 293.3 39.3Q292.0 40.7 290.0 41.9Q288.0 43.2 286.0 43.9Q284.0 44.7 281.2 45.4Q278.4 46.0 276.2 46.4Q274.0 46.7 271.0 47.0Q268.0 47.3 265.0 47.5Q262.0 47.7 259.0 47.8Q256.0 48.0 254.0 48.0Q252.0 48.1 249.0 48.2Q246.0 48.3 243.0 48.3Q240.0 48.3 237.0 48.3Q234.0 48.3 231.0 48.3Q228.0 48.3 225.0 48.3Q222.0 48.3 219.0 48.3Q216.0 48.4 213.0 48.5Q210.0 48.5 207.0 48.7Q204.0 48.8 201.0 49.0Q198.0 49.2 195.0 49.4Q192.0 49.6 189.2 49.8Q186.3 50.0 184.2 50.2Q182.0 50.5 179.0 50.8Q176.0 51.2 173.0 51.6Q170.0 52.0 168.0 52.3Q166.0 52.7 163.0 53.2Q160.0 53.8 158.0 54.2Q156.0 54.6 153.0 55.2Q150.0 55.7 148.0 56.0Q146.0 56.3 143.0 56.6Q140.0 56.8 137.0 56.9Q134.0 57.0 131.0 57.0Q128.0 56.9 125.0 56.7Q122.0 56.6 119.0 56.4Q116.0 56.2 114.0 56.1Q112.0 56.0 109.0 55.8Q106.0 55.7 103.0 55.6Q100.0 55.5 97.0 55.5Q94.0 55.5 91.0 55.5Q88.0 55.5 85.0 55.6Q82.0 55.6 79.0 55.6Q76.0 55.6 73.0 55.5Q70.0 55.4 67.0 55.0Q64.0 54.7 62.0 54.2Q60.0 53.8 57.6 52.9Q55.2 52.0 53.3 51.0Q51.5 50.0 49.7 48.8Q48.0 47.7 46.0 46.0Q44.0 44.4 42.8 43.2Q41.6 42.0 41.4 39.0Q41.1 36.0 41.6 35.5ZM59.5 34.7Q60.0 33.4 61.2 31.7Q62.4 30.0 64.2 28.6Q66.0 27.2 68.0 26.1Q70.0 25.0 72.0 24.3Q74.0 23.5 76.8 22.8Q79.7 22.0 81.8 21.5Q84.0 21.1 87.0 20.5Q89.9 20.0 92.0 19.6Q94.0 19.3 97.0 18.7Q100.0 18.2 102.0 17.9Q104.0 17.5 107.0 17.0Q110.0 16.4 112.0 16.1Q114.0 15.7 117.0 15.2Q120.0 14.7 122.7 14.4Q125.4 14.0 127.7 13.7Q130.0 13.5 133.0 13.2Q136.0 13.0 139.0 12.8Q142.0 12.7 145.0 12.6Q148.0 12.6 151.0 12.6Q154.0 12.6 157.0 12.6Q160.0 12.7 163.0 12.8Q166.0 13.0 169.0 13.1Q172.0 13.3 175.0 13.4Q178.0 13.6 181.0 13.6Q184.0 13.7 187.0 13.7Q190.0 13.7 193.0 13.7Q196.0 13.6 199.0 13.5Q202.0 13.4 205.0 13.4Q208.0 13.3 211.0 13.3Q214.0 13.3 217.0 13.3Q220.0 13.4 223.0 13.5Q226.0 13.7 228.0 13.8Q230.0 14.0 233.0 14.3Q236.0 14.6 239.0 15.1Q242.0 15.6 244.0 15.9Q246.0 16.3 249.0 17.0Q252.0 17.7 254.0 18.2Q256.0 18.6 258.5 19.3Q261.1 20.0 263.5 20.7Q266.0 21.4 268.0 22.0Q270.0 22.6 272.2 23.3Q274.4 24.0 276.8 25.0Q279.2 26.0 280.9 27.0Q282.6 28.0 284.2 30.0Q285.8 32.0 284.9 34.7Q284.0 37.4 282.2 38.7Q280.4 40.0 278.2 40.9Q276.0 41.8 274.0 42.3Q272.0 42.8 269.0 43.3Q266.0 43.7 264.0 43.9Q262.0 44.1 259.0 44.3Q256.0 44.5 253.0 44.6Q250.0 44.7 247.0 44.7Q244.0 44.6 241.0 44.6Q238.0 44.5 235.0 44.4Q232.0 44.3 229.0 44.2Q226.0 44.2 223.0 44.2Q220.0 44.2 217.0 44.3Q214.0 44.4 211.0 44.6Q208.0 44.8 205.0 45.1Q202.0 45.3 199.0 45.6Q196.0 45.9 194.0 46.1Q192.0 46.4 189.0 46.7Q186.0 47.0 183.0 47.3Q180.0 47.6 177.9 47.8Q175.8 48.0 172.9 48.3Q170.0 48.7 167.0 49.0Q164.0 49.4 161.5 49.7Q159.0 50.0 156.5 50.4Q154.0 50.7 151.0 51.1Q148.0 51.5 145.3 51.7Q142.6 52.0 140.3 52.2Q138.0 52.4 135.0 52.5Q132.0 52.6 129.0 52.7Q126.0 52.7 123.0 52.6Q120.0 52.6 117.0 52.5Q114.0 52.4 111.0 52.3Q108.0 52.2 106.0 52.1Q104.0 52.0 101.0 51.9Q98.0 51.8 95.0 51.6Q92.0 51.5 89.0 51.3Q86.0 51.0 83.0 50.7Q80.0 50.4 78.0 50.1Q76.0 49.8 73.0 49.0Q70.0 48.3 68.0 47.4Q66.0 46.6 64.1 45.3Q62.2 44.0 61.1 42.6Q60.0 41.2 59.5 38.6Q59.0 36.0 59.5 34.7ZM71.4 35.4Q72.0 32.9 73.4 31.4Q74.7 30.0 76.4 29.0Q78.0 28.0 80.4 27.0Q82.8 26.0 85.4 25.2Q88.0 24.4 90.0 24.0Q92.0 23.5 95.0 22.8Q98.0 22.2 100.0 21.8Q102.0 21.4 105.0 20.8Q108.0 20.2 110.0 19.9Q112.0 19.5 115.0 19.0Q118.0 18.4 120.0 18.1Q122.0 17.8 125.0 17.4Q128.0 17.0 131.0 16.7Q134.0 16.4 137.0 16.2Q140.0 16.0 142.0 16.0Q144.0 15.9 147.0 15.9Q150.0 15.9 152.0 15.9Q154.0 16.0 157.0 16.1Q160.0 16.3 163.0 16.5Q166.0 16.7 169.0 17.0Q172.0 17.2 175.0 17.4Q178.0 17.6 181.0 17.7Q184.0 17.8 187.0 17.8Q190.0 17.8 193.0 17.7Q196.0 17.5 199.0 17.4Q202.0 17.2 205.0 17.0Q208.0 16.9 211.0 16.8Q214.0 16.6 217.0 16.6Q220.0 16.6 223.0 16.8Q226.0 16.9 229.0 17.1Q232.0 17.4 234.3 17.7Q236.7 18.0 239.3 18.4Q242.0 18.9 244.7 19.4Q247.4 20.0 249.7 20.6Q252.0 21.1 254.0 21.6Q256.0 22.2 259.0 23.1Q262.0 24.0 264.7 25.0Q267.4 26.0 269.5 27.0Q271.5 28.0 272.8 29.0Q274.2 30.0 274.3 33.0Q274.4 36.0 272.9 37.0Q271.4 38.0 268.7 38.9Q266.0 39.7 264.0 40.1Q262.0 40.5 259.0 40.8Q256.0 41.1 253.0 41.2Q250.0 41.4 247.0 41.4Q244.0 41.4 241.0 41.3Q238.0 41.2 235.0 41.1Q232.0 41.0 229.0 40.9Q226.0 40.8 223.0 40.7Q220.0 40.7 217.0 40.7Q214.0 40.8 211.0 41.0Q208.0 41.2 205.0 41.5Q202.0 41.9 200.0 42.1Q198.0 42.4 195.0 42.8Q192.0 43.2 189.0 43.6Q186.0 43.9 184.0 44.2Q182.0 44.4 179.0 44.7Q176.0 45.1 173.0 45.4Q170.0 45.7 168.0 45.9Q166.0 46.1 163.0 46.4Q160.0 46.7 157.0 47.0Q154.0 47.3 151.0 47.6Q148.0 47.9 146.0 48.1Q144.0 48.3 141.0 48.5Q138.0 48.8 135.0 48.9Q132.0 49.1 129.0 49.2Q126.0 49.3 123.0 49.3Q120.0 49.3 117.0 49.3Q114.0 49.2 111.0 49.1Q108.0 49.0 105.0 48.9Q102.0 48.7 99.0 48.4Q96.0 48.2 94.0 48.0Q92.0 47.8 89.0 47.3Q86.0 46.8 84.0 46.3Q82.0 45.9 79.5 44.9Q76.9 44.0 75.3 43.0Q73.7 42.0 72.3 40.0Q70.9 38.0 71.4 35.4ZM81.3 35.2Q82.0 32.4 83.5 31.2Q85.1 30.0 87.3 29.0Q89.4 28.0 91.7 27.2Q94.0 26.5 96.0 25.9Q98.0 25.4 101.0 24.7Q104.0 24.0 106.0 23.6Q108.0 23.2 111.0 22.6Q114.0 22.1 116.0 21.7Q118.0 21.3 121.0 20.9Q124.0 20.4 126.0 20.1Q128.0 19.9 131.0 19.6Q134.0 19.3 137.0 19.1Q140.0 18.9 143.0 18.8Q146.0 18.8 149.0 18.9Q152.0 18.9 155.0 19.1Q158.0 19.3 161.0 19.6Q164.0 19.9 166.0 20.1Q168.0 20.3 171.0 20.7Q174.0 21.0 177.0 21.2Q180.0 21.5 183.0 21.6Q186.0 21.7 189.0 21.7Q192.0 21.6 195.0 21.4Q198.0 21.2 201.0 20.9Q204.0 20.6 207.0 20.4Q210.0 20.1 212.0 20.0Q214.0 19.8 217.0 19.8Q220.0 19.7 223.0 19.8Q226.0 19.9 228.0 20.0Q230.0 20.2 233.0 20.5Q236.0 20.9 239.0 21.4Q242.0 21.9 244.0 22.4Q246.0 22.8 248.3 23.4Q250.6 24.0 253.3 24.9Q256.0 25.8 258.0 26.6Q260.0 27.4 262.0 28.6Q264.0 29.8 264.6 31.9Q265.1 34.0 263.6 35.0Q262.0 36.1 259.0 36.8Q256.0 37.6 254.0 37.8Q252.0 38.0 249.0 38.2Q246.0 38.3 243.0 38.3Q240.0 38.3 237.0 38.1Q234.0 38.0 232.0 37.9Q230.0 37.8 227.0 37.7Q224.0 37.5 221.0 37.5Q218.0 37.4 215.0 37.4Q212.0 37.4 209.0 37.5Q206.0 37.7 204.0 37.9Q202.0 38.2 199.0 38.6Q196.0 39.0 193.4 39.5Q190.9 40.0 188.4 40.4Q186.0 40.8 183.0 41.2Q180.0 41.7 178.0 42.0Q176.0 42.2 173.0 42.6Q170.0 42.9 167.0 43.2Q164.0 43.5 161.4 43.8Q158.8 44.0 156.4 44.2Q154.0 44.4 151.0 44.7Q148.0 45.0 145.0 45.2Q142.0 45.5 139.0 45.7Q136.0 45.9 134.0 46.1Q132.0 46.2 129.0 46.3Q126.0 46.4 123.0 46.5Q120.0 46.5 117.0 46.5Q114.0 46.5 111.0 46.3Q108.0 46.2 106.0 46.1Q104.0 45.9 101.0 45.6Q98.0 45.2 95.0 44.7Q92.0 44.2 90.0 43.6Q88.0 43.0 86.0 42.1Q84.0 41.2 82.3 39.6Q80.6 38.0 81.3 35.2ZM90.0 35.8Q90.0 33.7 92.0 32.2Q94.0 30.6 96.0 29.8Q98.0 28.9 100.0 28.3Q102.0 27.6 105.0 26.9Q108.0 26.1 110.0 25.7Q112.0 25.2 115.0 24.7Q118.0 24.1 120.0 23.8Q122.0 23.4 125.0 23.0Q128.0 22.6 131.0 22.3Q134.0 22.0 136.0 21.9Q138.0 21.8 141.0 21.7Q144.0 21.7 147.0 21.8Q150.0 21.9 152.0 22.0Q154.0 22.1 157.0 22.5Q160.0 22.9 163.0 23.3Q166.0 23.7 168.0 24.1Q170.0 24.4 173.0 25.0Q176.0 25.5 178.0 25.8Q180.0 26.1 183.0 26.6Q186.0 27.0 189.0 27.2Q192.0 27.3 195.0 27.1Q198.0 26.8 200.0 26.3Q202.0 25.9 205.0 25.3Q208.0 24.7 210.0 24.3Q212.0 23.9 215.0 23.7Q218.0 23.4 221.0 23.3Q224.0 23.2 227.0 23.3Q230.0 23.5 232.4 23.7Q234.7 24.0 237.4 24.5Q240.0 25.0 242.1 25.5Q244.1 26.0 246.9 27.0Q249.6 28.0 251.1 29.0Q252.7 30.0 251.3 31.9Q250.0 33.8 248.0 34.1Q246.0 34.5 243.0 34.6Q240.0 34.8 237.0 34.7Q234.0 34.7 231.0 34.5Q228.0 34.3 225.6 34.2Q223.2 34.0 220.6 33.8Q218.0 33.5 215.0 33.2Q212.0 33.0 209.0 32.8Q206.0 32.6 203.0 32.6Q200.0 32.6 197.0 33.1Q194.0 33.6 192.0 34.2Q190.0 34.8 188.0 35.5Q186.0 36.2 183.0 37.0Q180.0 37.9 178.0 38.3Q176.0 38.7 173.0 39.2Q170.0 39.7 168.0 40.0Q166.0 40.3 163.0 40.6Q160.0 41.0 157.0 41.3Q154.0 41.6 152.0 41.8Q150.0 42.0 147.0 42.3Q144.0 42.5 141.0 42.8Q138.0 43.0 135.0 43.2Q132.0 43.5 129.0 43.6Q126.0 43.7 123.0 43.8Q120.0 43.9 117.0 43.8Q114.0 43.8 111.0 43.6Q108.0 43.4 105.0 43.0Q102.0 42.6 100.0 42.2Q98.0 41.8 95.4 40.9Q92.8 40.0 91.4 39.0Q90.0 37.9 90.0 35.8ZM101.6 33.7Q102.0 33.3 104.0 32.1Q106.0 31.0 108.0 30.2Q110.0 29.5 113.0 28.8Q115.9 28.0 118.0 27.6Q120.0 27.2 123.0 26.8Q126.0 26.3 128.0 26.1Q130.0 25.8 133.0 25.6Q136.0 25.4 139.0 25.4Q142.0 25.4 145.0 25.5Q148.0 25.7 150.0 26.0Q152.0 26.2 155.0 26.9Q158.0 27.5 160.0 28.2Q162.0 28.9 164.0 30.2Q166.0 31.5 165.8 32.8Q165.6 34.0 163.4 35.0Q161.2 36.0 158.6 36.6Q156.0 37.1 153.7 37.6Q151.4 38.0 148.7 38.3Q146.0 38.7 143.0 39.0Q140.0 39.4 137.0 39.7Q134.0 40.0 132.0 40.1Q130.0 40.2 127.0 40.3Q124.0 40.5 121.0 40.5Q118.0 40.4 115.0 40.2Q112.0 40.0 110.0 39.7Q108.0 39.4 105.7 38.7Q103.3 38.0 102.3 36.0Q101.2 34.0 101.6 33.7Z" stroke-width=".9" style="stroke:var(--gold)" opacity=".85"/>
+  <path class="sketch" d="M130 28l4 7h-8z" stroke-width="1"/>
+</svg>
+
+<!-- ===== Publications: newest first ===== -->
+<h2 id="publications"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.1"><path d="M4 15c1-7 8-11 14-9s8 9 4 13-12 5-15 2-3-4-3-6z"/><path d="M8.5 15c.5-4 5-6.5 8.5-5.5s4.5 5 2 7.5-7 3-9 1.5-1.8-2-1.5-3.5z"/><path d="M12.5 14.5c.4-1.6 2.4-2.6 3.8-2s1.6 2.4.4 3.2-3.4.8-4-.2-.3-.6-.2-1z" stroke="var(--red)"/></svg>selected publications</h2>
+
+<ul class="pubs">
+  <li>
+    Xu, Y., Zhang, F., &amp; <b>Cai, Y.</b> (2027).
+    <a href="https://doi.org/10.1016/j.eiar.2026.108685">Synergistic management of nitrogen budgets and non-CO<sub>2</sub> greenhouse gas emissions in China&rsquo;s livestock sector: A scenario-based assessment.</a>
+    <span class="muted"><i>Environmental Impact Assessment Review</i>, 122, 108685.</span>
+  </li>
+  <li>
+    <b>Cai, Y.</b>, Xu, Y., &amp; Zhang, F. (2026).
+    <a href="https://doi.org/10.1016/j.envc.2026.101614">A STIRPAT&ndash;RF framework analyzing GHG emission mechanisms and trajectories in China&rsquo;s AFOLU sector.</a>
+    <span class="muted"><i>Environmental Challenges</i>, 101614.</span>
+  </li>
+  <li>
+    Xu, Y., <b>Cai, Y.</b>, &amp; Zhang, F. (2026).
+    <a href="https://www.ecologica.cn/stxb/article/abstract/stxb202504060790">Effects of livestock production structure and spatial coordination on non-CO<sub>2</sub> greenhouse gas emissions in China&rsquo;s livestock and poultry systems.</a>
+    <span class="muted"><i>Acta Ecologica Sinica</i>, 2026(19), 1&ndash;17. (In Chinese)</span>
+  </li>
+  <li>
+    <b>Cai, Y.</b>, Zhang, F.*, &amp; Deng, X. (2025).
+    <a href="https://doi.org/10.1016/j.eiar.2024.107756">Recoupled crop-livestock system can potentially reduce agricultural greenhouse gas emissions by over 40% in China.</a>
+    <span class="muted"><i>Environmental Impact Assessment Review</i>, 112, 107756.</span>
+  </li>
+  <li>
+    Fang, W., Zhang, F.*, <b>Cai, Y.</b>, Wang, Y., Bai, Y., &amp; Feng, Q. (2025).
+    <a href="https://doi.org/10.1016/j.spc.2025.06.014">A remote sensing-based assessment of biomass carbon global temporal trends in urban forests.</a>
+    <span class="muted"><i>Sustainable Production and Consumption</i>, 58, 267&ndash;276.</span>
+  </li>
+</ul>
+
+<p class="muted">* Corresponding author.
+  Full list in my <a href="cv.pdf">CV</a> and on <a href="https://scholar.google.com/citations?user=ynff0gkAAAAJ"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</a>.</p>
+
+<!-- divider: a scale bar, in walking time -->
+<svg class="divider" viewBox="0 0 360 40" aria-hidden="true">
+  <g class="sketch rough" stroke-width="1.1">
+    <path d="M80 12H280V19H80Z"/><path d="M130 12V19M180 12V19"/>
+    <path d="M80 12H130V19H80Z M180 12H280V19H180Z" style="fill:var(--ink)" opacity=".75"/>
+  </g>
+  <g text-anchor="middle"><text x="80" y="33">0</text><text x="130" y="33">5</text><text x="180" y="33">10</text><text x="280" y="33">20 min walk</text></g>
+</svg>
+
+<!-- ===== Notes & Shares: one module per kind of content, open-sourced on GitHub ===== -->
+<h2 id="notes"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><path d="M4 7l6-2 8 3 6-2v15l-6 2-8-3-6 2z"/><path d="M10 5v15M18 8v15" opacity=".5"/><path d="M7 15c3-1 4 2 7 1s3-3 6-2" stroke="var(--gold)" stroke-dasharray="1.5 2"/><circle cx="20" cy="14" r="1.6" stroke="var(--red)"/></svg>notes &amp; shares<span class="tag"><a href="https://github.com/croissantkeeper"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>open-sourced on github</a></span></h2>
+<div class="modules">
+  <section class="module projects">
+    <h3><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><path d="M5 22C8 14 12 20 15 13S20 8 23 6" stroke="var(--gold)" stroke-dasharray="2 2.5"/><circle cx="5" cy="22" r="2"/><path d="M20.5 3.5l5 5M25.5 3.5l-5 5" stroke="var(--red)"/></svg>Projects</h3>
+    <ul class="shares">
+    <li><a href="https://github.com/croissantkeeper/cml-rainfall-ml"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Rainfall from Commercial Microwave Links</a><span class="desc">physical retrieval vs. machine learning across four open networks</span></li>
+    <li><a href="https://github.com/croissantkeeper/couple-chat-report"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Couple Chat Report</a><span class="desc">turns a two-person chat export into a data-backed story, time zones included</span></li>
+    <!-- no content yet: uncomment when the repo has some
+    <li><a href="https://github.com/croissantkeeper/flood-mapping-sar"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Flood Mapping with Sentinel-1 SAR</a><span class="desc">mapping floodwater after extreme weather in Google Earth Engine</span></li>
+    <li><a href="https://github.com/croissantkeeper/landsat-lst-retrieval"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Land Surface Temperature from Landsat</a><span class="desc">comparing retrieval algorithms, and what machine learning adds</span></li>
+    <li><a href="https://github.com/croissantkeeper/surface-vs-air-temperature"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Surface vs. Air Temperature in Heatwaves</a><span class="desc">how far satellite land surface temperature is from the air people feel</span></li>
+    <li><a href="https://github.com/croissantkeeper/bikeshare-heat"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Bike Share in the Heat</a><span class="desc">how heat changes who rides, when, and where</span></li>
+    -->
+    </ul>
+  </section>
+  <section class="module notes">
+    <h3><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><path d="M14 7C11 4.500 7 4.500 3.500 5.500v16C7 20.500 11 20.500 14 23c3-2.500 7-2.500 10.500-1.500v-16C21 4.500 17 4.500 14 7z"/><path d="M14 7v16"/><path d="M17 11c2-.8 3.500-.8 5-.5M17 15c2-.8 3.500-.8 5-.5" stroke="var(--red)"/></svg>Study notes</h3>
+    <ul class="shares">
+    <li><a href="https://github.com/croissantkeeper/remote-sensing-physics/blob/main/README.en.md"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Physical Principles of Remote Sensing</a><span class="desc">seven chapters, PDF + LaTeX source (in Chinese)</span></li>
+    <!-- no content yet: uncomment when the repo has some
+    <li><a href="https://github.com/croissantkeeper/geographic-data-science"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Geographic Data Science</a><span class="desc">notes on <i>Geographic Data Science with Python</i></span></li>
+    <li><a href="https://github.com/croissantkeeper/statistical-learning"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Statistical Learning</a><span class="desc">notes on <i>An Introduction to Statistical Learning with Applications in Python</i></span></li>
+    <li><a href="https://github.com/croissantkeeper/graph-learning"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Machine Learning with Graphs</a><span class="desc">notes on Stanford CS224W</span></li>
+    <li><a href="https://github.com/croissantkeeper/linear-algebra-learning-from-data"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Linear Algebra and Learning from Data</a><span class="desc">notes on Gilbert Strang&rsquo;s book</span></li>
+    -->
+    </ul>
+  </section>
+
+  <!-- whole modules with no content yet: uncomment when they have some
+  <section class="module reading">
+    <h3><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><path d="M7 4h14v20l-7-5-7 5z"/><path d="M10.500 9h7M10.500 13h7" stroke="var(--red)"/></svg>Reading &amp; thoughts</h3>
+    <ul class="shares">
+    <li><a href="https://github.com/croissantkeeper/extreme-weather-mobility-reading-list"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Extreme Weather and Human Mobility</a><span class="desc">an annotated reading list</span></li>
+    <li><a href="https://github.com/croissantkeeper/time-geography"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Time Geography</a><span class="desc">reading notes and thoughts, from Hägerstrand to extreme weather</span></li>
+    </ul>
+  </section>
+  <section class="module tutorials">
+    <h3><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><path d="M14 5l11 5.500-11 5.500L3 10.500z"/><path d="M3 15l11 5.500L25 15" stroke="var(--red)"/><path d="M3 19.500L14 25l11-5.500"/></svg>Tutorials</h3>
+    <ul class="shares">
+    <li><a href="https://github.com/croissantkeeper/gis-spatial-analysis-tutorials"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GIS Spatial Analysis Tutorials</a><span class="desc">adapted from the lab I taught</span></li>
+    </ul>
+  </section>
+  -->
+</div>
+
+<!-- ===== Visitor map: drawn by visitors/visitors.js, hidden until the counter is set up ===== -->
+<div id="visitors" hidden></div>
+
+<footer>
+<!-- a space-time prism (time geography): where someone can get to between two fixed stops -->
+<svg class="foot-sketch" viewBox="0 0 720 122" aria-hidden="true">
+  <g class="sketch rough" stroke-width="1.1">
+    <path d="M360 10 L286 56 L360 102 L434 56 Z" opacity=".75"/>
+    <ellipse cx="360" cy="56" rx="74" ry="11" stroke-width=".8" opacity=".5" stroke-dasharray="3 3"/>
+  </g>
+  <path d="M360 102 C350 90 372 80 366 70 L366 60 C364 48 348 40 354 28 S 362 16 360 10" stroke="var(--gold)" stroke-width="1.4" fill="none"/>
+  <circle cx="360" cy="102" r="2.2" fill="var(--ink)"/>
+  <circle cx="360" cy="10" r="2.2" fill="var(--ink)"/>
+  <path d="M250 104 V14 M246 20 l4 -6 4 6" stroke="var(--muted)" stroke-width=".8" fill="none"/>
+  <text x="238" y="112" font-size="9" fill="var(--muted)">time</text>
+  <text x="446" y="60" font-size="9" fill="var(--muted)">space-time prism</text>
+</svg>
+last updated &middot; december 2026
+</footer>
+
+<!-- Shows the real address as a mailto link; the source keeps only the at/dot form, which stops simple spam bots -->
+<script>
+  const email = document.getElementById('email');
+  const address = email.textContent.replace(' at ', '@').replace(' dot ', '.');
+  const link = document.createElement('a');
+  link.href = 'mailto:' + address;
+  link.textContent = address;
+  email.replaceChildren(link);
+</script>
+<!-- North is up: the compass takes you back to the top (trail.js shows it after some scrolling) -->
+<a class="compass" href="#home" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 52 60" aria-hidden="true">
+    <text x="26" y="9" text-anchor="middle">n</text>
+    <g class="sketch rough" stroke-width="1.1"><circle cx="26" cy="35" r="20"/><path d="M26 17v3M26 50v3M8 35h3M41 35h3" stroke-width=".9"/><path d="M26 53l-4.500-18h9z" style="fill:var(--paper)"/></g>
+    <path class="rough" d="M26 17l4.500 18h-9z" fill="var(--red)"/>
+  </svg>
+</a>
+
+<script src="sketch.js"></script>
+<script src="trail.js"></script>
+<script src="visitors/visitors.js"></script>
+
+</body>
+</html>
