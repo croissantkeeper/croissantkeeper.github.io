@@ -227,7 +227,20 @@ ul.shares .desc { display: block; margin-top: .25rem; color: var(--muted); font-
 /* ---------- visitor map ---------- */
 #visitors { margin-top: 3.5rem; text-align: center; }
 #visitors svg { display: block; width: 100%; height: auto; }
-#visitors p { margin: .3rem 0 0; font-family: var(--mono); font-weight: 300; font-size: .75rem; color: var(--muted); }
+#visitors-note { margin: .5rem 0 0; text-align: center; font-family: var(--mono); font-weight: 300; font-size: .75rem; color: var(--muted); }
+
+/* the cat sits in front of the map, or by itself when the map cannot load */
+.map-cat { display: block; width: 5.2rem; margin: 3.5rem auto 0; overflow: visible; position: relative; cursor: pointer; }
+#visitors:not([hidden]) + .map-cat { margin-top: -2.9rem; }
+@media (max-width: 600px) { .map-cat { width: 3.9rem; } #visitors:not([hidden]) + .map-cat { margin-top: -1.5rem; } }
+.map-head { transform-origin: 105px 134px; }
+.motion .map-head { animation: gaze 11s ease-in-out infinite; }
+@keyframes gaze { 0%, 12%, 100% { transform: rotate(-7deg); } 40%, 62% { transform: rotate(7deg); } 80% { transform: rotate(1deg); } }
+.motion .map-tail { transform-origin: 106px 215px; animation: map-tail 3.2s ease-in-out infinite alternate; }
+@keyframes map-tail { from { transform: rotate(3deg); } to { transform: rotate(-9deg); } }
+.motion .map-ear { transform-origin: 134px 66px; animation: ear 6.5s infinite; }
+@keyframes ear { 0%, 91%, 95%, 100% { transform: rotate(0); } 93%, 97% { transform: rotate(13deg); } }
+.map-cat.hop .map-cat-body { animation: hop .55s ease-out; --hop: -26px; }
 
 /* ---------- footer ---------- */
 footer { margin-top: 3.5rem; text-align: center; font-family: var(--mono); font-weight: 300; font-size: .75rem; color: var(--muted); }

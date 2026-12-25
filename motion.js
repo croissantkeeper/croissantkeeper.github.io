@@ -20,6 +20,15 @@
     });
   }
 
+  // ---------- the cat by the visitor map hops when clicked ----------
+  var mapCat = document.querySelector(".map-cat");
+  if (mapCat) {
+    mapCat.addEventListener("click", function () { mapCat.classList.add("hop"); });
+    mapCat.addEventListener("animationend", function (e) {
+      if (e.animationName === "hop") mapCat.classList.remove("hop");
+    });
+  }
+
   // ---------- hero ----------
   var live = document.querySelector(".hero-live");
   if (!live) return;

@@ -78,9 +78,7 @@
       add(svg, "circle", { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: r.toFixed(1), fill: "var(--red)", opacity: 0.6 });
     });
 
-    var text = document.createElement("p");
-    text.textContent = caption + (note ? " \u00b7 " + note : "");
-    box.appendChild(text);
+    document.getElementById("visitors-note").textContent = caption + (note ? " \u00b7 " + note : "");
     box.hidden = false;
   }
 })();

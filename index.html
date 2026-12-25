@@ -314,6 +314,21 @@
 
 <!-- ===== Visitor map: drawn by visitors/visitors.js, hidden until the counter is set up ===== -->
 <div id="visitors" hidden></div>
+<!-- the cat again, from behind, looking up at the visitor map; it hops when clicked (motion.js) -->
+<svg class="map-cat" viewBox="0 0 250 232" aria-hidden="true" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round">
+  <g class="map-cat-body">
+  <path d="M71 122C67 154 44 158 42 188C41 210 52 224 66 224H146C162 224 172 210 171 188C169 158 146 154 142 122z" fill="var(--cream)" stroke="var(--ink)"/>
+  <path class="map-tail" d="M104 206C132 194 164 214 190 204C208 196 204 170 214 160C226 150 238 164 233 180C228 208 212 226 184 227C154 228 128 224 106 224C94 222 94 210 104 206z" fill="var(--seal)" stroke="var(--ink)"/>
+  <g class="map-head">
+    <g stroke="var(--ink)">
+      <path d="M56 72C60 44 70 19 83 13C93 9 96 26 99 66z" fill="var(--seal)"/>
+      <path class="map-ear" d="M155 72C151 44 141 19 128 13C118 9 115 26 112 66z" fill="var(--seal)"/>
+      <path d="M57 62C39 67 30 80 30 96C30 122 62 138 105 138S181 122 181 96C181 80 172 67 154 62C132 55 79 55 57 62z" fill="var(--cream)"/>
+    </g>
+  </g>
+  </g>
+</svg>
+<p id="visitors-note"></p>
 
 <footer>
 <!-- a space-time prism (time geography): where someone can get to between two fixed stops -->
