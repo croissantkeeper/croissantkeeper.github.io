@@ -1,8 +1,8 @@
-// Adds GPS pings along each trajectory in the hero map and the margin trail: small dots, slightly
+// Adds GPS pings along the margin trail: small dots, slightly
 // scattered around the path, the way mobility data looks. A fixed seed keeps the
 // drawing the same on every visit.
 (function () {
-  var paths = document.querySelectorAll(".hero .ping-path, .trail .ping-path");
+  var paths = document.querySelectorAll(".trail .ping-path");
   if (!paths.length) return;
 
   var seed = 20261217;

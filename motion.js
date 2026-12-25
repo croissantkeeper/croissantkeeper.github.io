@@ -1,4 +1,4 @@
-// Small motions: a ball of yarn rolls along the trajectory on the hero map, unrolling it as it
+// Small motions: a ball of yarn rolls across the hero map, unrolling as it
 // goes; a satellite circles the globe; the cat turns its head to watch it (or your pointer), blinks, and hops when clicked.
 // Divider lines draw themselves when reached.
 // Skipped entirely for visitors who ask their system for reduced motion.
@@ -32,15 +32,15 @@
   // ---------- hero ----------
   var live = document.querySelector(".hero-live");
   if (!live) return;
-  var path = document.querySelector(".hero .ping-path");
+  var path = document.querySelector(".hero .yarn-path");
   var pupils = live.querySelector(".pupils"), cat = live.querySelector(".cat"), head = live.querySelector(".head");
   var ball = live.querySelector(".yarn"), line = live.querySelector(".yarn-line");
   line.setAttribute("d", path.getAttribute("d"));
 
-  var R = 8.5, START = 14, END = path.getTotalLength() - 20; // it stops short of home and shelter
-  // unroll, rest at the shelter, wind back up, rest at home (seconds)
+  var R = 8.5, START = 14, END = path.getTotalLength() - 2;
+  // unroll, rest, wind back up, rest (seconds)
   var UNROLL = 8, STAY = 2, REWIND = 5, HOME = 1.5, LOOP = UNROLL + STAY + REWIND + HOME;
-  var EYES = { x: 455, y: 189 };
+  var EYES = { x: 455, y: 202 };
   var at = path.getPointAtLength(START), look = { x: 0, y: -4 }, tilt = 0;
   var pointer = null, clock = 0;
 

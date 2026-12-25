@@ -32,23 +32,22 @@
   </g>
 </svg>
 
-<!-- ===== Hero drawing: the earth (space) zooms into one place (red star), where
-     people move around a city while extreme weather (hatched) blocks part of it.
-     Gold = one person's trajectory; dots = GPS pings, added by sketch.js ===== -->
+<!-- ===== Hero drawing: the earth, with the cat's ears and tail, zooming into a folded paper map ===== -->
 <div class="hero-wrap">
-<svg class="hero" viewBox="0 0 720 404" role="img" aria-label="A hand-drawn globe zooming into a city map, where a trajectory bends around an area hit by extreme weather; a round Siamese cat sits on the edge of the map">
+<svg class="hero" viewBox="0 0 720 404" role="img" aria-label="A hand-drawn globe with cat ears and a tail, zooming into a folded paper map; a round Siamese cat sits on the map and watches a ball of yarn">
   <defs>
     <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
-    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
-      <path d="M0 0v6" stroke="var(--red)" stroke-width="1"/>
-    </pattern>
-    <clipPath id="mapclip"><rect x="132" y="234" width="456" height="156"/></clipPath>
+    <clipPath id="mapclip"><path d="M132 241L246 233L360 241L474 233L588 241V364L562 390L474 384L360 392L246 384L132 392Z"/></clipPath>
   </defs>
 
-  <!-- earth -->
+  <!-- earth, with the cat's ears and tail -->
+  <g class="rough" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 90H325V170H250z" fill="none"/><!-- unpainted: gives the filter room for the thick stroke -->
+    <path d="M306 144C282 150 271 132 280 111" fill="none" stroke="var(--ink)" stroke-width="12"/>
+    <path d="M306 144C282 150 271 132 280 111" fill="none" stroke="var(--seal)" stroke-width="9"/>
+  </g>
   <g class="sketch rough">
-    <path d="M376.6 43.2 A64 64 0 1 1 338.1 44.9" stroke-width="5" stroke-dasharray="3 1.6" opacity=".88"/>
-    <path d="M382 39 l7 -6" stroke-width="2"/>
+    <path d="M360 41 A64 64 0 1 1 359 41" stroke-width="5" stroke-dasharray="3 1.6" opacity=".88"/>
     <g stroke-width=".9" opacity=".45">
       <ellipse cx="360" cy="105" rx="24" ry="62"/>
       <ellipse cx="360" cy="105" rx="48" ry="62"/>
@@ -56,55 +55,43 @@
       <ellipse cx="360" cy="126" rx="58" ry="8"/>
     </g>
   </g>
-  <text x="252" y="52" font-size="10" fill="var(--muted)">space</text>
+  <g class="rough" stroke-linejoin="round">
+    <path d="M323 56C325 34 333 16 341 11C348 8 352 20 354 44zM397 56C395 34 387 16 379 11C372 8 368 20 366 44z" fill="var(--seal)" stroke="var(--ink)" stroke-width="1.500"/>
+  </g>
 
   <!-- place -->
   <g stroke="var(--red)" stroke-width="1.4" stroke-linecap="round">
     <path d="M380 72v16M372 80h16M374.3 74.3l11.4 11.4M385.7 74.3l-11.4 11.4"/>
   </g>
-  <path d="M388 78 C405 74 420 72 436 72" stroke="var(--muted)" stroke-width=".6" fill="none" stroke-dasharray="2 3"/>
-  <text x="440" y="70" font-size="10" fill="var(--red)">place</text>
-  <text x="440" y="83" font-size="9.5" fill="var(--muted)">college station, tx</text>
-  <text x="440" y="96" font-size="9.5" fill="var(--muted)">30.62&#176;n 96.34&#176;w</text>
 
   <!-- zoom from the star down to a map of the place -->
   <circle cx="380" cy="80" r="9" fill="none" stroke="var(--muted)" stroke-width=".7" stroke-dasharray="2 2"/>
-  <path d="M373 87 L134 234 M387 87 L586 234" stroke="var(--muted)" stroke-width=".6" stroke-dasharray="2 4" fill="none"/>
+  <path d="M373 87 L134 240 M387 87 L586 240" stroke="var(--muted)" stroke-width=".6" stroke-dasharray="2 4" fill="none"/>
 
-  <!-- the map -->
-  <g class="sketch rough">
-    <path d="M132 234 L588 233 L589 390 L131 391 Z" stroke-width="1.3"/>
-  </g>
+  <!-- the map: a folded paper sheet, one corner turned up -->
+  <path class="sketch rough" d="M132 241L246 233L360 241L474 233L588 241V364L562 390L474 384L360 392L246 384L132 392Z" stroke-width="1.3" style="fill:#f8f4e6"/>
   <g clip-path="url(#mapclip)">
-    <!-- streets -->
-    <g stroke="var(--muted)" stroke-width=".7" opacity=".55" fill="none">
-      <path d="M132 268 C260 266 420 271 588 268"/>
-      <path d="M132 312 C250 314 430 309 588 312"/>
-      <path d="M132 357 C270 355 440 360 588 356"/>
-      <path d="M198 234 C200 290 196 340 199 391"/>
-      <path d="M292 234 C290 300 294 340 291 391"/>
-      <path d="M402 234 C404 290 400 350 403 391"/>
-      <path d="M500 234 C498 300 502 340 499 391"/>
-    </g>
+    <!-- creases, with every other panel in slight shade -->
+    <path d="M132 241L246 233V384L132 392ZM360 241L474 233V384L360 392Z" fill="var(--ink)" opacity=".035"/>
+    <path d="M246 233V384M360 241V392M474 233V384M132 317L246 309L360 317L474 309L588 317" stroke="var(--muted)" stroke-width=".7" opacity=".45" fill="none"/>
     <!-- river -->
     <path d="M132 336 C210 310 280 382 372 350 S 520 306 588 326" stroke="var(--blue)" stroke-width="1.4" fill="none" opacity=".7"/>
-    <!-- extreme weather: the hatched area -->
-    <path d="M178 318 C190 288 262 284 300 300 S 338 352 316 372 S 214 386 190 366 S 170 334 178 318 Z" fill="url(#hatch)" opacity=".38" stroke="var(--red)" stroke-width=".8" stroke-dasharray="3 3"/>
-    <text x="186" y="300" font-size="9" fill="var(--red)">extreme weather</text>
-
-    <!-- one person's trajectory, from home out of harm's way to a shelter -->
-    <path class="ping-path" d="M244 342 C268 336 284 322 292 302 S 330 272 384 270 S 470 266 522 258" stroke="var(--gold)" stroke-width="1.6" fill="none"/>
-    <circle cx="244" cy="342" r="3.2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>
-    <text x="226" y="360" font-size="9" fill="var(--ink)">home</text>
-    <circle cx="384" cy="270" r="2.4" fill="var(--gold)"/>
-    <path d="M516 262 l6 -10 6 10 z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>
-    <text x="532" y="262" font-size="9" fill="var(--ink)">shelter</text>
-    <text x="300" y="258" font-size="9.5" fill="var(--gold)">mobility</text>
+    <!-- hills, trees and a pond -->
+    <g class="rough" fill="none" stroke="var(--gold)" stroke-width=".9" opacity=".6">
+      <path d="M392 352C392 334 430 326 462 332S508 356 490 368S392 374 392 352Z"/><path d="M408 352C410 341 434 336 456 341S484 356 472 362S406 364 408 352Z"/><path d="M426 351C430 345 446 345 454 349S458 357 448 357S422 357 426 351Z"/>
+    </g>
+    <path class="sketch" d="M168 290v5M168 274l-6 9h3l-5 7h16l-5 -7h3zM186 295v5M186 281l-5 8h3l-4 6h12l-4 -6h3zM537 352v5M537 336l-6 9h3l-5 7h16l-5 -7h3z" stroke-width=".9" stroke-linejoin="round" opacity=".7"/>
+    <path class="rough" d="M306 361C316 352 344 353 348 362S330 376 316 374S298 368 306 361Z" fill="var(--blue)" fill-opacity=".16" stroke="var(--blue)" stroke-width=".9" opacity=".8"/>
+    <!-- someone stepped on it -->
+    <g transform="translate(226 340) rotate(-14) scale(3.400) translate(-10 -11)" fill="var(--seal)" opacity=".4"><path d="M10 9.600C12 9.600 13 11.200 14.400 12.400C16.400 14.200 15.400 17 13 16.800C11.800 16.700 11 16.200 10 16.200S8.200 16.700 7 16.800C4.600 17 3.600 14.200 5.600 12.400C7 11.200 8 9.600 10 9.600z"/><ellipse cx="3.9" cy="9.3" rx="1.8" ry="2.2" transform="rotate(-22 3.9 9.3)"/><ellipse cx="7.6" cy="5.4" rx="1.9" ry="2.4" transform="rotate(-7 7.6 5.4)"/><ellipse cx="12.4" cy="5.4" rx="1.9" ry="2.4" transform="rotate(7 12.4 5.4)"/><ellipse cx="16.1" cy="9.3" rx="1.8" ry="2.2" transform="rotate(22 16.1 9.3)"/></g>
+    <!-- the yarn; motion.js unrolls it -->
+    <path class="yarn-path" d="M244 342 C268 336 284 322 292 302 S 330 272 384 270 S 470 266 522 258" stroke="var(--gold)" stroke-width="1.6" fill="none"/>
   </g>
+  <path class="sketch rough" d="M562 390L588 364C580 370 571 369 565 366C567 374 567 382 562 390Z" stroke-width="1.1" style="fill:var(--cream)"/>
 </svg>
 <!-- moving parts sit in their own layer above the drawing (motion.js) -->
 <svg class="hero hero-live" viewBox="0 0 720 404" aria-hidden="true">
-  <!-- a ball of yarn that unrolls the trajectory behind it (motion.js) -->
+  <!-- a ball of yarn that unrolls behind it (motion.js) -->
   <path class="yarn-line" fill="none" stroke="var(--gold)" stroke-width="1.800" stroke-linecap="round"/>
   <g class="yarn" opacity="0" fill="none" stroke-linecap="round">
     <circle r="8.500" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.100"/>
@@ -115,8 +102,9 @@
   <g class="satellite" opacity="0" stroke="var(--ink)" stroke-width=".9" stroke-linejoin="round">
     <path d="M-10 -2.500h6v5h-6zM4 -2.500h6v5h-6z" fill="var(--blue)" fill-opacity=".45"/><path d="M-4 0h8"/><path d="M-2.500 -3.500h5v7h-5z" fill="var(--paper)"/><path d="M0 3.500v2.500M-2 7.500q2 -2.500 4 0" fill="none"/>
   </g>
-  <!-- the cat, sitting on the edge of the map -->
-  <g transform="translate(421.500 159.700) scale(.32)" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"><g class="cat">
+  <!-- the cat, sitting on the map, as cats do -->
+  <ellipse cx="457" cy="245" rx="25" ry="3" fill="var(--ink)" opacity=".1"/>
+  <g transform="translate(421.500 172.200) scale(.32)" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"><g class="cat">
     <path class="cat-tail" d="M168 174C190 160 199 140 200 108C201 90 222 91 223 108C226 146 208 176 172 192z" fill="var(--seal)" stroke="var(--ink)"/>
     <path d="M71 130C69 158 47 160 46 188C46 206 54 216 64 222H160C172 212 177 202 176 188C175 162 155 164 151 130z" fill="var(--cream)" stroke="var(--ink)"/>
     <g fill="var(--seal)" filter="url(#soft)"><ellipse cx="97" cy="212" rx="14" ry="11"/><ellipse cx="128" cy="211" rx="14" ry="11"/></g>
@@ -338,18 +326,22 @@
 <p id="visitors-note"></p>
 
 <footer>
-<!-- a space-time prism (time geography): where someone can get to between two fixed stops -->
-<svg class="foot-sketch" viewBox="0 0 720 122" aria-hidden="true">
+<!-- a space-time prism (time geography): where someone can get to between two fixed
+     stops. Here the someone is the cat, and the stops are a ball of yarn and dinner -->
+<svg class="foot-sketch" viewBox="270 -10 180 124" aria-hidden="true">
+  <defs><g id="paw"><path d="M10 9.600C12 9.600 13 11.200 14.400 12.400C16.400 14.200 15.400 17 13 16.800C11.800 16.700 11 16.200 10 16.200S8.200 16.700 7 16.800C4.600 17 3.600 14.200 5.600 12.400C7 11.200 8 9.600 10 9.600z"/><ellipse cx="3.9" cy="9.3" rx="1.8" ry="2.2" transform="rotate(-22 3.9 9.3)"/><ellipse cx="7.6" cy="5.4" rx="1.9" ry="2.4" transform="rotate(-7 7.6 5.4)"/><ellipse cx="12.4" cy="5.4" rx="1.9" ry="2.4" transform="rotate(7 12.4 5.4)"/><ellipse cx="16.1" cy="9.3" rx="1.8" ry="2.2" transform="rotate(22 16.1 9.3)"/></g></defs>
   <g class="sketch rough" stroke-width="1.1">
     <path d="M360 10 L286 56 L360 102 L434 56 Z" opacity=".75"/>
     <ellipse cx="360" cy="56" rx="74" ry="11" stroke-width=".8" opacity=".5" stroke-dasharray="3 3"/>
   </g>
-  <path d="M360 102 C350 90 372 80 366 70 L366 60 C364 48 348 40 354 28 S 362 16 360 10" stroke="var(--gold)" stroke-width="1.4" fill="none"/>
-  <circle cx="360" cy="102" r="2.2" fill="var(--ink)"/>
-  <circle cx="360" cy="10" r="2.2" fill="var(--ink)"/>
-  <path d="M250 104 V14 M246 20 l4 -6 4 6" stroke="var(--muted)" stroke-width=".8" fill="none"/>
-  <text x="238" y="112" font-size="9" fill="var(--muted)">time</text>
-  <text x="446" y="60" font-size="9" fill="var(--muted)">space-time prism</text>
+  <g fill="var(--seal)"><use href="#paw" transform="translate(365 88) rotate(14) scale(.46) translate(-10 -11)"/><use href="#paw" transform="translate(358.5 77.5) rotate(-6) scale(.46) translate(-10 -11)"/><use href="#paw" transform="translate(368.5 67) rotate(2) scale(.46) translate(-10 -11)"/><use href="#paw" transform="translate(360.5 56) rotate(-14) scale(.46) translate(-10 -11)"/><use href="#paw" transform="translate(362.5 44.5) rotate(-20) scale(.46) translate(-10 -11)"/><use href="#paw" transform="translate(352.5 36) rotate(-4) scale(.46) translate(-10 -11)"/><use href="#paw" transform="translate(360.5 25) rotate(8) scale(.46) translate(-10 -11)"/></g>
+  <g transform="translate(360 102)" fill="none" stroke-linecap="round">
+    <circle r="7" fill="var(--gold)" stroke="var(--ink)"/><path d="M-6 -2.500C-2.500 -6 2.500 -6 6 -2M-6.500 1.500C-2.500 -2.500 2.500 -2.500 6.200 2M-5 4.500C-1.500 1 1.500 1 4 5" stroke="var(--cream)"/>
+  </g>
+  <g transform="translate(360 6)" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 0L15 -5.500C14 -2 14 2 15 5.500zM-13 0C-8 -7.500 4 -7.500 10 0C4 7.500 -8 7.500 -13 0z" fill="var(--paper)"/>
+    <path d="M-5 -4.500C-3 -1.500 -3 1.500 -5 4.500M0 -2v4M4 -1.500v3" fill="none" stroke-width=".8"/><circle cx="-8.500" cy="-1" r=".9" fill="var(--ink)" stroke="none"/>
+  </g>
 </svg>
 last updated &middot; december 2026<br>
 the cat is a fan drawing, in tribute to <a href="https://www.kadokawa.co.jp/product/321909000091/">Azuki-san</a> by Nobeko

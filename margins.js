@@ -7,7 +7,7 @@
   box.setAttribute("aria-hidden", "true");
   document.body.appendChild(box);
 
-  var PAW = '<path d="M10 9.500c2.600 0 5.200 3.200 5.200 5.700 0 1.900-1.500 2.600-2.900 2.300-1.500-.4-3.100-.4-4.600 0-1.400.3-2.900-.4-2.900-2.300 0-2.500 2.600-5.700 5.200-5.700z"/><ellipse cx="3" cy="9.300" rx="1.800" ry="2.500"/><ellipse cx="7.300" cy="4.800" rx="1.900" ry="2.800"/><ellipse cx="12.700" cy="4.800" rx="1.900" ry="2.800"/><ellipse cx="17" cy="9.300" rx="1.800" ry="2.500"/>';
+  var PAW = '<path d="M10 9.600C12 9.600 13 11.200 14.400 12.400C16.400 14.200 15.400 17 13 16.800C11.800 16.700 11 16.200 10 16.200S8.200 16.700 7 16.800C4.600 17 3.600 14.200 5.600 12.400C7 11.200 8 9.600 10 9.600z"/><ellipse cx="3.9" cy="9.3" rx="1.8" ry="2.2" transform="rotate(-22 3.9 9.3)"/><ellipse cx="7.6" cy="5.4" rx="1.9" ry="2.4" transform="rotate(-7 7.6 5.4)"/><ellipse cx="12.4" cy="5.4" rx="1.9" ry="2.4" transform="rotate(7 12.4 5.4)"/><ellipse cx="16.1" cy="9.3" rx="1.8" ry="2.2" transform="rotate(22 16.1 9.3)"/>';
 
   function add(cls, x, y, w, h, viewBox, inner) {
     var svg = document.createElementNS(NS, "svg");
