@@ -72,6 +72,10 @@ a:hover { color: var(--red); background-image: linear-gradient(var(--red), var(-
 .paused * { animation-play-state: paused !important; }
 .motion .zz { animation: snooze 3.6s ease-in-out infinite; }
 @keyframes snooze { 0% { opacity: 0; transform: translate(4px, 5px); } 45% { opacity: 1; } 100% { opacity: 0; transform: translate(-4px, -5px); } }
+.motion .afloat { transform-origin: 270px 25px; animation: afloat 2.8s ease-in-out infinite alternate; }
+@keyframes afloat { from { transform: translateY(-1px) rotate(-4deg); } to { transform: translateY(1.5px) rotate(4deg); } }
+.motion .peek { animation: peek 7s ease-in-out infinite; }
+@keyframes peek { 0%, 55%, 100% { transform: translateY(0); } 65%, 85% { transform: translateY(11px); } }
 .motion .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .motion .seen .draw { stroke-dashoffset: 0; transition: stroke-dashoffset 2s ease-in-out; }
 
