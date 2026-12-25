@@ -222,6 +222,8 @@ ul.shares.scrolls::-webkit-scrollbar { display: none; }
 footer { margin-top: 3.5rem; text-align: center; font-family: var(--mono); font-weight: 300; font-size: .75rem; color: var(--muted); }
 .foot-sketch { display: block; width: 15rem; height: auto; margin: 0 auto 1rem; }
 .visitors-thanks { margin: .4rem 0 0; text-align: center; text-wrap: balance; font-family: var(--mono); font-weight: 300; font-size: .8rem; }
+.tribute { max-width: 27rem; margin: 1.8rem auto 0; text-wrap: balance; font-family: var(--serif); font-weight: 400; font-size: .92rem; line-height: 1.75; color: var(--ink); }
+.tribute span { display: block; text-wrap: balance; }
 .goodbye { margin: 0 0 2rem; text-wrap: balance; font-family: var(--serif); font-weight: 400; font-size: 1.1rem; color: var(--ink); }
 /* this paw waves when the ending scrolls into view (motion.js) */
 .goodbye .hello-paw { animation-name: none; }
