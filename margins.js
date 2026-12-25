@@ -98,15 +98,15 @@
     river = function (y) { return middle + swing * Math.sin(Math.PI * (y - 60) / bend) + 3 * Math.sin(y / 23) + 2 * Math.sin(y / 11); };
     var l = "", r = "", back = "";
     for (var y = 0; y <= height; y += 10) {
-      var half = 6 + y / height * 6 + Math.sin(y / 37) * 1.5, x = river(y);
+      var half = 4.5 + y / height * 4.5 + Math.sin(y / 37) * 1.5, x = river(y);
       l += (y ? "L" : "M") + (x - half).toFixed(1) + " " + y;
       r += (y ? "L" : "M") + (x + half).toFixed(1) + " " + y;
       back = "L" + (x + half).toFixed(1) + " " + y + back;
     }
     add("river", 0, 0, width, height, "0 0 " + width + " " + height,
-      '<path class="water" d="' + l + back + 'z"/><path d="' + l + '"/><path d="' + r + '"/><path class="flow" d="' + r.replace(/([ML])([\d.]+)/g, function (m, c, v) { return c + (v - 8).toFixed(1); }) + '"/>');
+      '<path class="water" d="' + l + back + 'z"/><path d="' + l + '"/><path d="' + r + '"/><path class="flow" d="' + r.replace(/([ML])([\d.]+)/g, function (m, c, v) { return c + (v - 6).toFixed(1); }) + '"/>');
 
-    var scale = Math.min(1.5, Math.max(0.95, room / 175)), w = Math.round(100 * scale), h = Math.round(90 * scale);
+    var scale = Math.min(1.05, Math.max(0.8, room / 230)), w = Math.round(100 * scale), h = Math.round(90 * scale);
     for (var k = 0; k < count; k++) {
       var at = 60 + bend * (k + 0.5);
       var side = k % 2 ? 1 : -1; // opposite the river
@@ -122,7 +122,7 @@
 
     // paw prints between the trail and the text
     var tight = body.left < 260, column = body.left - (tight ? 12 : 24); // tight: keep clear of the labels
-    for (var p = 0, py = 120; py < height - 160; p++, py += 46) {
+    for (var p = 0, py = 120; body.left > 190 && py < height - 160; p++, py += 46) {
       var px = column + Math.sin(py / 140) * (tight ? 3 : 9) + (p % 2 ? 1 : -1) * (tight ? 4 : 8);
       var paw = add("paw", px - 8, py, 16, 16, "0 0 20 20", PAW);
       paw.style.transform = "rotate(" + (180 - Math.cos(py / 140) * 14 + (p % 2 ? -8 : 8)).toFixed(0) + "deg)";

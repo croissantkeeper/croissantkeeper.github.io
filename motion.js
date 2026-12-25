@@ -1,5 +1,6 @@
-// Small motions: people walk the trajectories on the hero map, the cat watches them (or
-// your pointer), blinks, and hops when clicked; divider lines draw themselves when reached.
+// Small motions: a ball of yarn rolls along the trajectory on the hero map, unrolling it as it
+// goes; the cat turns its head to watch it (or your pointer), blinks, and hops when clicked.
+// Divider lines draw themselves when reached.
 // Skipped entirely for visitors who ask their system for reduced motion.
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -22,78 +23,53 @@
   // ---------- hero ----------
   var live = document.querySelector(".hero-live");
   if (!live) return;
-  var paths = document.querySelectorAll(".hero .ping-path");
-  var pupils = live.querySelector(".pupils");
-  var cat = live.querySelector(".cat");
-  var layer = live.querySelector(".walkers");
+  var path = document.querySelector(".hero .ping-path");
+  var pupils = live.querySelector(".pupils"), cat = live.querySelector(".cat"), head = live.querySelector(".head");
+  var ball = live.querySelector(".yarn"), line = live.querySelector(".yarn-line");
+  line.setAttribute("d", path.getAttribute("d"));
 
-  // seconds: how long the walk takes, how long to rest before the next one, when to start
-  var plans = [
-    { walk: 11, rest: 3, start: 4 },
-    { walk: 8, rest: 5, start: 7 },
-    { walk: 7, rest: 4, start: 2, back: true }, // meets the blocked road (x) and turns around
-    { walk: 9, rest: 2.5, start: 0.5, main: true }
-  ];
-  var walkers = Array.prototype.map.call(paths, function (path, i) {
-    var plan = plans[i];
-    var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    c.setAttribute("r", plan.main ? 3.6 : 2.3);
-    c.setAttribute("fill", plan.main ? "var(--gold)" : "var(--ink)");
-    if (plan.main) c.setAttribute("stroke", "var(--ink)");
-    c.setAttribute("opacity", 0);
-    layer.appendChild(c);
-    return { plan: plan, path: path, length: path.getTotalLength(), dot: c };
-  });
-
-  // Rain over the extreme-weather area; one step of the loop lands exactly on the next drops.
-  var drops = "";
-  for (var row = -2; row < 6; row++) for (var col = 0; col < 13; col++) {
-    drops += "M" + (166 + col * 15 - row * 6) + " " + (272 + row * 24 + (col * 11) % 24) + "l-2 8";
-  }
-  live.querySelector(".downpour").innerHTML = '<path d="' + drops + '"/>';
-
-  // The satellite circles the globe on a tilted orbit and disappears behind it.
-  var satellite = live.querySelector(".satellite");
-  function orbit(now) {
-    var a = now / 14 * 2 * Math.PI, tilt = 0.42;
-    var u = 92 * Math.cos(a), v = 20 * Math.sin(a);
-    var x = u * Math.cos(tilt) - v * Math.sin(tilt), y = u * Math.sin(tilt) + v * Math.cos(tilt);
-    var hidden = v < 0 && Math.hypot(x, y) < 70;
-    satellite.setAttribute("opacity", hidden ? 0 : 1);
-    satellite.setAttribute("transform", "translate(" + (360 + x).toFixed(1) + " " + (105 + y).toFixed(1) + ") rotate(24)");
-  }
+  var R = 8.5, START = 14, END = path.getTotalLength() - 20; // it stops short of home and shelter
+  // unroll, rest at the shelter, wind back up, rest at home (seconds)
+  var UNROLL = 8, STAY = 2, REWIND = 5, HOME = 1.5, LOOP = UNROLL + STAY + REWIND + HOME;
+  var EYES = { x: 455, y: 189 };
+  var at = path.getPointAtLength(START), look = { x: 0, y: -4 }, tilt = 0;
+  var pointer = null, clock = 0;
 
   function ease(t) { return t * t * (3 - 2 * t); }
-  var main = { x: 244, y: 342 };
-  function walk(now) {
-    walkers.forEach(function (w) {
-      var p = w.plan, t = now - p.start;
-      if (t < 0) return;
-      t = (t % (p.walk + p.rest)) / p.walk;
-      if (t > 1) { w.dot.setAttribute("opacity", 0); return; }
-      var at = p.back ? 1 - Math.abs(1 - 2 * ease(t)) : ease(t);
-      var pt = w.path.getPointAtLength(at * w.length);
-      w.dot.setAttribute("cx", pt.x.toFixed(1));
-      w.dot.setAttribute("cy", pt.y.toFixed(1));
-      w.dot.setAttribute("opacity", Math.min(1, t * 12, (1 - t) * 12).toFixed(2));
-      if (p.main) main = pt;
-    });
+
+  function roll() {
+    var t = clock % LOOP, part;
+    if (t < UNROLL) part = ease(t / UNROLL);
+    else if (t < UNROLL + STAY) part = 1;
+    else if (t < LOOP - HOME) part = 1 - ease((t - UNROLL - STAY) / REWIND);
+    else part = 0;
+    var s = START + (END - START) * part;
+    var p = path.getPointAtLength(s), q = path.getPointAtLength(s + 1);
+    // the ball rides on top of the line, touching it where the yarn comes off
+    at = { x: p.x + (q.y - p.y) * R, y: p.y - (q.x - p.x) * R };
+    ball.setAttribute("transform", "translate(" + at.x.toFixed(1) + " " + at.y.toFixed(1) + ") rotate(" + (s / R * 180 / Math.PI % 360).toFixed(1) + ")");
+    ball.setAttribute("opacity", 1);
+    line.setAttribute("stroke-dasharray", "0 4 " + Math.max(0, s - 4).toFixed(1) + " 999");
   }
 
-  // The cat's eyes, in hero coordinates: pointer if it moved recently, otherwise the walker.
-  var pointer = null, pointerAt = -10, clock = 0, look = { x: 0, y: -4 };
-  window.addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse") return;
-    var box = live.getBoundingClientRect();
-    pointer = { x: (e.clientX - box.left) / box.width * 720, y: (e.clientY - box.top) / box.height * 404 };
-    pointerAt = clock;
-  }, { passive: true });
+  // The pointer, if it moved lately, in the drawing's coordinates.
+  function point(e) {
+    var r = live.getBoundingClientRect();
+    pointer = { x: (e.clientX - r.left) / r.width * 720, y: (e.clientY - r.top) / r.height * 404, time: clock };
+  }
+  window.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") point(e); }, { passive: true });
+  window.addEventListener("pointerdown", point, { passive: true });
+  function recent() { return pointer && clock - pointer.time < 3; }
+
   function watch() {
-    var to = pointer && clock - pointerAt < 3 ? pointer : main;
-    var dx = to.x - 455, dy = to.y - 189, d = Math.hypot(dx, dy) || 1, reach = Math.min(d / 12, 4.5);
-    look.x += (dx / d * reach - look.x) * 0.12;
-    look.y += (dy / d * reach - look.y) * 0.12;
+    var to = recent() ? pointer : at;
+    var dx = to.x - EYES.x, dy = to.y - EYES.y, d = Math.hypot(dx, dy) || 1, far = Math.min(d / 12, 4.5);
+    look.x += (dx / d * far - look.x) * 0.12;
+    look.y += (dy / d * far - look.y) * 0.12;
     pupils.setAttribute("transform", "translate(" + look.x.toFixed(2) + " " + look.y.toFixed(2) + ")");
+    // the head leans towards whatever it is watching
+    tilt += (Math.max(-9, Math.min(9, dx / 14)) - tilt) * 0.08;
+    head.setAttribute("transform", "rotate(" + tilt.toFixed(2) + " 105 134)");
   }
 
   cat.addEventListener("click", function () { cat.classList.add("hop"); });
@@ -116,8 +92,7 @@
     last = ms;
     if (!visible) return;
     clock += Math.min(gap, 100) / 1000;
-    walk(clock);
-    orbit(clock);
+    roll();
     watch();
   }
   requestAnimationFrame(frame);

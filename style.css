@@ -64,6 +64,7 @@ a:hover { color: var(--red); background-image: linear-gradient(var(--red), var(-
 
 /* small motions; the .motion class is set by motion.js unless reduced motion is asked for */
 .cat { pointer-events: auto; cursor: pointer; }
+.motion .hero .ping-path { opacity: .3; } /* the yarn draws it again on top */
 .motion .eyes { transform-origin: 105px 92px; animation: blink 5.5s infinite; }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
 .cat.hop { animation: hop .55s ease-out; }
@@ -74,9 +75,6 @@ a:hover { color: var(--red); background-image: linear-gradient(var(--red), var(-
 .motion .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .motion .seen .draw { stroke-dashoffset: 0; transition: stroke-dashoffset 2s ease-in-out; }
 
-.downpour { stroke: var(--blue); stroke-width: 1; stroke-linecap: round; opacity: .75; }
-.motion .downpour { animation: downpour .9s linear infinite; }
-@keyframes downpour { to { transform: translate(-6px, 24px); } }
 
 /* ---------- the margins as a map (margins.js) ---------- */
 .margins { position: absolute; top: 0; left: 0; width: 100%; overflow: hidden; z-index: -1; pointer-events: none; }
@@ -146,16 +144,19 @@ h2 { scroll-margin-top: 1.5rem; }
 .trail-map, .trail a[href="#home"] { display: none; }
 /* wide enough for the margin: the path itself, labels on hover */
 @media (min-width: 880px) {
-  .trail { display: block; position: fixed; left: 10px; top: 50%; width: 40px; height: 300px; margin: -150px 0 0; }
-  .trail-map { display: block; width: 40px; height: 300px; overflow: visible; }
-  .trail a, .trail a[href="#home"] { display: flex; position: absolute; left: 0; top: calc(var(--y) - 15px); height: 30px; padding: 0 0 0 40px; white-space: nowrap; }
-  .trail a svg { display: none; }
+  /* --k scales the whole trail; its landmarks match the scenes along the river */
+  .trail { --k: 1.4; display: block; position: fixed; left: 10px; top: 50%; width: calc(40px * var(--k)); height: calc(300px * var(--k)); margin: calc(-150px * var(--k)) 0 0; }
+  .trail-map { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .trail-cat { pointer-events: none; }
+  .trail a, .trail a[href="#home"] { display: flex; position: absolute; left: 0; top: calc(var(--y) * var(--k) - 18px); height: 36px; padding: 0 0 0 calc(40px * var(--k) + 6px); white-space: nowrap; font-size: .8rem; }
+  .trail a svg { position: absolute; left: calc(var(--x) * var(--k) - 17px); top: 1px; width: 34px; height: 34px; background: var(--paper); border-radius: 50%; }
   .trail a span { opacity: 0; background: var(--paper); padding: 0 .3rem; pointer-events: none; }
   .trail a:hover span, .trail a:focus-visible span { opacity: 1; }
 }
+@media (min-width: 880px) and (max-height: 520px) { .trail { --k: 1; } }
 /* wide enough for the labels too */
 @media (min-width: 1100px) {
-  .trail { left: max(10px, calc(50vw - 36.5rem)); }
+  .trail { left: max(10px, calc(50vw - 38.5rem)); }
   .trail a span { opacity: 1; background: none; pointer-events: auto; }
 }
 @media print { .trail, .compass { display: none; } }

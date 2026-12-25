@@ -36,7 +36,7 @@
      people move around a city while extreme weather (hatched) blocks part of it.
      Gold = one person's trajectory; dots = GPS pings, added by sketch.js ===== -->
 <div class="hero-wrap">
-<svg class="hero" viewBox="0 0 720 404" role="img" aria-label="A hand-drawn globe zooming into a city map, where people's trajectories bend around an area hit by extreme weather; a round Siamese cat sits on the edge of the map">
+<svg class="hero" viewBox="0 0 720 404" role="img" aria-label="A hand-drawn globe zooming into a city map, where a trajectory bends around an area hit by extreme weather; a round Siamese cat sits on the edge of the map">
   <defs>
     <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
     <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
@@ -92,14 +92,6 @@
     <path d="M178 318 C190 288 262 284 300 300 S 338 352 316 372 S 214 386 190 366 S 170 334 178 318 Z" fill="url(#hatch)" opacity=".38" stroke="var(--red)" stroke-width=".8" stroke-dasharray="3 3"/>
     <text x="186" y="300" font-size="9" fill="var(--red)">extreme weather</text>
 
-    <!-- other people's trajectories (pings added by sketch.js) -->
-    <g fill="none" stroke="var(--ink)" stroke-width=".6" opacity=".5">
-      <path class="ping-path" d="M150 252 C220 256 300 258 362 262 S 432 286 452 302 S 522 360 566 374"/>
-      <path class="ping-path" d="M570 300 C548 290 522 280 506 248"/>
-      <path class="ping-path" d="M474 372 C424 372 384 360 326 345"/>
-    </g>
-    <path d="M318 340l7 7M325 340l-7 7" stroke="var(--ink)" stroke-width="1.1" opacity=".7"/>
-
     <!-- one person's trajectory, from home out of harm's way to a shelter -->
     <path class="ping-path" d="M244 342 C268 336 284 322 292 302 S 330 272 384 270 S 470 266 522 258" stroke="var(--gold)" stroke-width="1.6" fill="none"/>
     <circle cx="244" cy="342" r="3.2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>
@@ -107,17 +99,17 @@
     <circle cx="384" cy="270" r="2.4" fill="var(--gold)"/>
     <path d="M516 262 l6 -10 6 10 z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>
     <text x="532" y="262" font-size="9" fill="var(--ink)">shelter</text>
-    <text x="410" y="258" font-size="9.5" fill="var(--gold)">mobility</text>
+    <text x="300" y="258" font-size="9.5" fill="var(--gold)">mobility</text>
   </g>
 </svg>
 <!-- moving parts sit in their own layer above the drawing (motion.js) -->
 <svg class="hero hero-live" viewBox="0 0 720 404" aria-hidden="true">
-  <defs><clipPath id="stormclip"><path d="M178 318 C190 288 262 284 300 300 S 338 352 316 372 S 214 386 190 366 S 170 334 178 318 Z"/></clipPath></defs>
-  <g clip-path="url(#stormclip)"><g class="downpour"></g></g>
-  <g class="walkers"></g>
-  <!-- a satellite, watching from above -->
-  <g class="satellite" opacity="0" stroke="var(--ink)" stroke-width=".9" stroke-linejoin="round">
-    <path d="M-10 -2.500h6v5h-6zM4 -2.500h6v5h-6z" fill="var(--blue)" fill-opacity=".45"/><path d="M-4 0h8"/><path d="M-2.500 -3.500h5v7h-5z" fill="var(--paper)"/><path d="M0 3.500v2.500M-2 7.500q2 -2.500 4 0" fill="none"/>
+  <!-- a ball of yarn that unrolls the trajectory behind it (motion.js) -->
+  <path class="yarn-line" fill="none" stroke="var(--gold)" stroke-width="1.800" stroke-linecap="round"/>
+  <g class="yarn" opacity="0" fill="none" stroke-linecap="round">
+    <circle r="8.500" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.100"/>
+    <path d="M-7 -3C-3 -7 3 -7 7 -2.500M-8 1.500C-3 -3 3 -3 7.500 2.500M-6 5C-2 1 2 1 5 6" stroke="var(--cream)" stroke-width="1.200"/>
+    <path d="M-2 -8C-5 -3 -4 3 0 8" stroke="var(--ink)" stroke-width=".800" opacity=".6"/>
   </g>
   <!-- the cat, sitting on the edge of the map -->
   <g transform="translate(421.500 159.700) scale(.32)" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"><g class="cat">
@@ -126,15 +118,17 @@
     <g fill="var(--seal)" filter="url(#soft)"><ellipse cx="97" cy="212" rx="14" ry="11"/><ellipse cx="128" cy="211" rx="14" ry="11"/></g>
     <g fill="var(--seal)" stroke="var(--ink)">
       <path d="M58 221C58 209 84 209 85 221C85 229 58 229 58 221zM138 221C139 209 166 209 166 221C166 229 138 229 138 221z"/>
-      <path d="M84 219C84 206 111 206 112 219C112 231 84 231 84 219zM112 219C113 206 139 206 140 219C140 231 112 231 112 219z"/>
+      <path d="M84 219C84 206 111 206 112 219C112 231 84 231 84 219z"/><path d="M112 219C113 206 139 206 140 219C140 231 112 231 112 219z"/>
     </g>
     <path d="M80 204L83 214M144 204L141 212M107 184V198M120 186V198M94 221v6M102 221v6M122 221v6M130 221v6" fill="none" stroke="var(--ink)" stroke-width="2.200"/>
+    <g class="head">
     <use href="#cat-face"/>
     <g class="eyes">
       <g fill="var(--cat-eye)" stroke="var(--ink)"><circle cx="76" cy="92" r="21"/><circle cx="135" cy="92" r="21"/></g>
       <g class="pupils" fill="#140c10" transform="translate(0 -4)"><circle cx="76" cy="92" r="17.500"/><circle cx="135" cy="92" r="17.500"/></g>
     </g>
     <path d="M31 58L37 66M41 52L44 61M180 58L174 66M170 52L167 61M90 46V57M85 50L88 57M121 46V57M126 50L123 57" fill="none" stroke="var(--ink)" stroke-width="2.600"/>
+    </g>
   </g></g>
 </svg>
 </div>
@@ -147,15 +141,14 @@
   <svg class="trail-map" viewBox="0 0 40 300" aria-hidden="true">
     <path class="trail-path ping-path" d="M14 12C14 45 34 65 26 104S4 160 12 196S30 255 24 288" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/>
     <path class="trail-walked rough" d="M14 12C14 45 34 65 26 104S4 160 12 196S30 255 24 288" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round"/>
-    <g class="sketch" stroke-width="1.2" style="fill:var(--paper)">
-      <circle cx="14" cy="12" r="4"/><circle cx="26" cy="104" r="3.2"/><circle cx="12" cy="196" r="3.2"/><path d="M24 281l6 11H18z"/>
-    </g>
-    <g class="trail-dot" transform="translate(14 12)"><g transform="scale(.15) translate(-105 -85)" stroke-width="6"><use href="#cat-face"/><use href="#cat-eyes"/></g></g>
   </svg>
-  <a href="#home" data-y="12" style="--y:12px"><span>home</span></a>
-  <a href="#news" data-y="104" style="--y:104px"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><circle cx="14" cy="14" r="10"/><path d="M14 6l2.4 8H11.6z" stroke="var(--red)"/><path d="M14 22l-2.4-8h4.8z"/><path d="M14 2.5v2M14 23.5v2M2.5 14h2M23.5 14h2" stroke-width=".9"/></svg><span>news</span></a>
-  <a href="#publications" data-y="196" style="--y:196px"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.1"><path d="M4 15c1-7 8-11 14-9s8 9 4 13-12 5-15 2-3-4-3-6z"/><path d="M8.5 15c.5-4 5-6.5 8.5-5.5s4.5 5 2 7.5-7 3-9 1.5-1.8-2-1.5-3.5z"/><path d="M12.5 14.5c.4-1.6 2.4-2.6 3.8-2s1.6 2.4.4 3.2-3.4.8-4-.2-.3-.6-.2-1z" stroke="var(--red)"/></svg><span>publications</span></a>
-  <a href="#notes" data-y="288" style="--y:288px"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><path d="M4 7l6-2 8 3 6-2v15l-6 2-8-3-6 2z"/><path d="M10 5v15M18 8v15" opacity=".5"/><path d="M7 15c3-1 4 2 7 1s3-3 6-2" stroke="var(--gold)" stroke-dasharray="1.5 2"/><circle cx="20" cy="14" r="1.6" stroke="var(--red)"/></svg><span>notes</span></a>
+  <a href="#home" data-y="12" style="--x:14px;--y:12px"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><path d="M6 24V13L14 6l8 7v11z"/><path d="M11.500 24v-7h5v7"/><path d="M3.500 15L14 5.500 24.500 15" stroke="var(--red)"/></svg><span>home</span></a>
+  <a href="#news" data-y="104" style="--x:26px;--y:104px"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><circle cx="14" cy="14" r="10"/><path d="M14 6l2.4 8H11.6z" stroke="var(--red)"/><path d="M14 22l-2.4-8h4.8z"/><path d="M14 2.5v2M14 23.5v2M2.5 14h2M23.5 14h2" stroke-width=".9"/></svg><span>news</span></a>
+  <a href="#publications" data-y="196" style="--x:12px;--y:196px"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.1"><path d="M4 15c1-7 8-11 14-9s8 9 4 13-12 5-15 2-3-4-3-6z"/><path d="M8.5 15c.5-4 5-6.5 8.5-5.5s4.5 5 2 7.5-7 3-9 1.5-1.8-2-1.5-3.5z"/><path d="M12.5 14.5c.4-1.6 2.4-2.6 3.8-2s1.6 2.4.4 3.2-3.4.8-4-.2-.3-.6-.2-1z" stroke="var(--red)"/></svg><span>publications</span></a>
+  <a href="#notes" data-y="288" style="--x:24px;--y:288px"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><path d="M4 7l6-2 8 3 6-2v15l-6 2-8-3-6 2z"/><path d="M10 5v15M18 8v15" opacity=".5"/><path d="M7 15c3-1 4 2 7 1s3-3 6-2" stroke="var(--gold)" stroke-dasharray="1.5 2"/><circle cx="20" cy="14" r="1.6" stroke="var(--red)"/></svg><span>notes</span></a>
+  <svg class="trail-map trail-cat" viewBox="0 0 40 300" aria-hidden="true">
+    <g class="trail-dot" transform="translate(14 12)"><g transform="scale(.17) translate(-105 -85)" stroke-width="6"><use href="#cat-face"/><use href="#cat-eyes"/></g></g>
+  </svg>
 </nav>
 
 <!-- ===== Bio ===== -->
@@ -181,8 +174,8 @@
 </p>
 
 <p>
-  Email: <span id="email">caiying2001 at tamu dot edu</span><br>
-  Office: CSA 205B, College Station, TX
+  <strong>Email:</strong> <span id="email">caiying2001 at tamu dot edu</span><br>
+  <strong>Office:</strong> 205B Computing Services Annex (CSA), 733 Lamar St, College Station, TX 77840
 </p>
 <p class="links">
   <a href="https://scholar.google.com/citations?user=ynff0gkAAAAJ"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</a>
