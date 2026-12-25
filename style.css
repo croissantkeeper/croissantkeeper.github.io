@@ -106,7 +106,8 @@ ul.news .date { display: inline-block; width: 6em; text-indent: 0; }
 
 ul.pubs { list-style: none; padding-left: 0; }
 ul.pubs li { margin-bottom: .8rem; padding-left: 1.3rem; position: relative; }
-ul.pubs li::before { content: "\2733"; position: absolute; left: 0; top: .05rem; color: var(--red); font-size: .7rem; }
+/* a paw print; drawn, not a text symbol, because phones turn symbols into emoji */
+ul.pubs li::before { content: ""; position: absolute; left: -.1rem; top: .42em; width: .9em; height: .9em; transform: rotate(-12deg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%239a7552'%3E%3Cpath d='M10 9.500c2.600 0 5.200 3.200 5.200 5.700 0 1.900-1.500 2.600-2.900 2.300-1.500-.4-3.100-.4-4.600 0-1.400.3-2.900-.4-2.900-2.300 0-2.500 2.600-5.700 5.200-5.700z'/%3E%3Cellipse cx='3' cy='9.300' rx='1.800' ry='2.500' transform='rotate(-25 3 9.300)'/%3E%3Cellipse cx='7.300' cy='4.800' rx='1.900' ry='2.800' transform='rotate(-8 7.300 4.800)'/%3E%3Cellipse cx='12.700' cy='4.800' rx='1.900' ry='2.800' transform='rotate(8 12.700 4.800)'/%3E%3Cellipse cx='17' cy='9.300' rx='1.800' ry='2.500' transform='rotate(25 17 9.300)'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 ul.shares { list-style: none; padding-left: 0; margin: 0; }
 ul.shares li { margin-bottom: 1.05rem; line-height: 1.5; }
