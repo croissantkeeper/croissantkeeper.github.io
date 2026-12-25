@@ -8,6 +8,10 @@
   --gold: #b8935a;
   --blue: #6f80a6;
   --panel: #e8e1cd;
+  /* the cat, a tribute to Azuki-san by Nobeko */
+  --cream: #f8ebe0;
+  --seal: #ae8f6c;
+  --cat-eye: #e2eff1;
   --mono: "IBM Plex Mono", "Courier New", monospace;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
@@ -50,6 +54,11 @@ a:hover { color: var(--red); background-image: linear-gradient(var(--red), var(-
 .rough { filter: url(#rough); }
 .hero { display: block; width: 100%; height: auto; margin: 1.5rem 0 0; }
 .hero text, .foot-sketch text { font-family: var(--mono); font-weight: 300; }
+
+/* the cat's tail sways slowly */
+.cat-tail { transform-origin: 172px 184px; animation: sway 4s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) { .cat-tail { animation: none; } }
 
 /* ---------- trail: section navigation ---------- */
 h1:focus, h2:focus { outline: none; }

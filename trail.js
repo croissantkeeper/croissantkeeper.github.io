@@ -1,4 +1,4 @@
-// The trail in the left margin: a dot walks from home to shelter as the page scrolls,
+// The trail in the left margin: the cat walks from home to shelter as the page scrolls,
 // and each stop jumps to its section. Without JavaScript the stops are plain links.
 (function () {
   var nav = document.querySelector(".trail");
@@ -46,8 +46,7 @@
       if (part > 0.75) here = i + 1; // the next section already fills most of the window
     }
     var p = path.getPointAtLength(at);
-    dot.setAttribute("cx", p.x);
-    dot.setAttribute("cy", p.y);
+    dot.setAttribute("transform", "translate(" + p.x + " " + p.y + ")");
     walked.style.strokeDashoffset = length - at;
     links.forEach(function (a, k) {
       if (k === here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");

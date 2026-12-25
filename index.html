@@ -18,12 +18,24 @@
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
   <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  <!-- The cat is a redrawn fan tribute to Azuki-san by Nobeko (credited in the footer); this face is reused in the hero and the margin trail -->
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+  <g id="cat-face" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57 62C39 67 30 80 30 96C30 122 62 138 105 138S181 122 181 96C181 80 172 67 154 62C150 42 139 19 127 13C118 9 115 22 113 61H98C95 22 93 9 84 13C72 19 61 42 57 62z" fill="var(--cream)"/>
+    <path d="M58 59C62 42 72 19 84 13C93 9 95 22 98 59zM113 59C115 22 118 9 127 13C139 19 149 42 153 59z" fill="var(--seal)"/>
+    <ellipse cx="105" cy="95" rx="21" ry="19" fill="var(--seal)" filter="url(#soft)"/>
+    <path d="M57 62C39 67 30 80 30 96C30 122 62 138 105 138S181 122 181 96C181 80 172 67 154 62C150 42 139 19 127 13C118 9 115 22 113 61H98C95 22 93 9 84 13C72 19 61 42 57 62z" fill="none" stroke="var(--ink)"/>
+  </g>
+  <g id="cat-eyes">
+    <g fill="var(--cat-eye)" stroke="var(--ink)"><circle cx="76" cy="92" r="21"/><circle cx="135" cy="92" r="21"/></g>
+    <g fill="#140c10"><circle cx="78" cy="88" r="18"/><circle cx="133" cy="88" r="18"/></g>
+  </g>
 </svg>
 
 <!-- ===== Hero drawing: the earth (space) zooms into one place (red star), where
      people move around a city while extreme weather (hatched) blocks part of it.
      Gold = one person's trajectory; dots = GPS pings, added by sketch.js ===== -->
-<svg class="hero" viewBox="0 0 720 404" role="img" aria-label="A hand-drawn globe zooming into a city map, where people's trajectories bend around an area hit by extreme weather">
+<svg class="hero" viewBox="0 0 720 404" role="img" aria-label="A hand-drawn globe zooming into a city map, where people's trajectories bend around an area hit by extreme weather; a round Siamese cat sits on the edge of the map">
   <defs>
     <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
     <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
@@ -96,6 +108,20 @@
     <text x="532" y="262" font-size="9" fill="var(--ink)">shelter</text>
     <text x="410" y="258" font-size="9.5" fill="var(--gold)">mobility</text>
   </g>
+
+  <!-- the cat, sitting on the edge of the map -->
+  <g transform="translate(421.500 159.700) scale(.32)" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round">
+    <path class="cat-tail" d="M168 174C190 160 199 140 200 108C201 90 222 91 223 108C226 146 208 176 172 192z" fill="var(--seal)" stroke="var(--ink)"/>
+    <path d="M71 130C69 158 47 160 46 188C46 206 54 216 64 222H160C172 212 177 202 176 188C175 162 155 164 151 130z" fill="var(--cream)" stroke="var(--ink)"/>
+    <g fill="var(--seal)" filter="url(#soft)"><ellipse cx="97" cy="212" rx="14" ry="11"/><ellipse cx="128" cy="211" rx="14" ry="11"/></g>
+    <g fill="var(--seal)" stroke="var(--ink)">
+      <path d="M58 221C58 209 84 209 85 221C85 229 58 229 58 221zM138 221C139 209 166 209 166 221C166 229 138 229 138 221z"/>
+      <path d="M84 219C84 206 111 206 112 219C112 231 84 231 84 219zM112 219C113 206 139 206 140 219C140 231 112 231 112 219z"/>
+    </g>
+    <path d="M80 204L83 214M144 204L141 212M107 184V198M120 186V198M94 221v6M102 221v6M122 221v6M130 221v6" fill="none" stroke="var(--ink)" stroke-width="2.200"/>
+    <use href="#cat-face"/><use href="#cat-eyes"/>
+    <path d="M31 58L37 66M41 52L44 61M180 58L174 66M170 52L167 61M90 46V57M85 50L88 57M121 46V57M126 50L123 57" fill="none" stroke="var(--ink)" stroke-width="2.600"/>
+  </g>
 </svg>
 
 <h1 id="home">Ying Cai</h1>
@@ -109,7 +135,7 @@
     <g class="sketch" stroke-width="1.2" style="fill:var(--paper)">
       <circle cx="14" cy="12" r="4"/><circle cx="26" cy="104" r="3.2"/><circle cx="12" cy="196" r="3.2"/><path d="M24 281l6 11H18z"/>
     </g>
-    <circle class="trail-dot" cx="14" cy="12" r="3.4" fill="var(--red)"/>
+    <g class="trail-dot" transform="translate(14 12)"><g transform="scale(.15) translate(-105 -85)" stroke-width="6"><use href="#cat-face"/><use href="#cat-eyes"/></g></g>
   </svg>
   <a href="#home" data-y="12" style="--y:12px"><span>home</span></a>
   <a href="#news" data-y="104" style="--y:104px"><svg viewBox="0 0 28 28" aria-hidden="true" class="sketch rough" stroke-width="1.2"><circle cx="14" cy="14" r="10"/><path d="M14 6l2.4 8H11.6z" stroke="var(--red)"/><path d="M14 22l-2.4-8h4.8z"/><path d="M14 2.5v2M14 23.5v2M2.5 14h2M23.5 14h2" stroke-width=".9"/></svg><span>news</span></a>
@@ -209,12 +235,22 @@
   Full list in my <a href="cv.pdf">CV</a> and on <a href="https://scholar.google.com/citations?user=ynff0gkAAAAJ"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</a>.</p>
 
 <!-- divider: a scale bar, in walking time -->
-<svg class="divider" viewBox="0 0 360 40" aria-hidden="true">
+<svg class="divider" viewBox="0 -30 360 70" aria-hidden="true">
   <g class="sketch rough" stroke-width="1.1">
     <path d="M80 12H280V19H80Z"/><path d="M130 12V19M180 12V19"/>
     <path d="M80 12H130V19H80Z M180 12H280V19H180Z" style="fill:var(--ink)" opacity=".75"/>
   </g>
   <g text-anchor="middle"><text x="80" y="33">0</text><text x="130" y="33">5</text><text x="180" y="33">10</text><text x="280" y="33">20 min walk</text></g>
+
+  <!-- the cat, napping on the scale bar -->
+  <g transform="translate(195 -18.400) scale(.22)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 118C292 120 306 114 311 98C316 86 334 92 330 106C323 132 300 140 262 138z" fill="var(--seal)" stroke="var(--ink)"/>
+    <path d="M112 138C100 70 150 36 205 38S294 82 284 138z" fill="var(--cream)" stroke="var(--ink)"/>
+    <path d="M222 138C220 120 262 120 262 138zM160 138C160 122 194 122 194 138z" fill="var(--seal)" stroke="var(--ink)"/>
+    <use href="#cat-face"/>
+    <path d="M58 94Q76 112 93 95M118 95Q135 112 153 94" fill="none" stroke="var(--ink)" stroke-width="5"/>
+  </g>
+  <text x="196" y="-13" style="font-size:8px">z</text><text x="188" y="-20">z</text>
 </svg>
 
 <!-- ===== Notes & Shares: one module per kind of content, open-sourced on GitHub ===== -->
@@ -280,7 +316,8 @@
   <text x="238" y="112" font-size="9" fill="var(--muted)">time</text>
   <text x="446" y="60" font-size="9" fill="var(--muted)">space-time prism</text>
 </svg>
-last updated &middot; december 2026
+last updated &middot; december 2026<br>
+the cat is a fan drawing, in tribute to <a href="https://www.kadokawa.co.jp/product/321909000091/">Azuki-san</a> by Nobeko
 </footer>
 
 <!-- Shows the real address as a mailto link; the source keeps only the at/dot form, which stops simple spam bots -->
