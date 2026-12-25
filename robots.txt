@@ -1,0 +1,14 @@
+# The pages carry a noindex tag, which search engines can only see if they may open them.
+# A PDF cannot carry one, so it is closed here instead.
+User-agent: *
+Disallow: /cv.pdf
+
+# AI training crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+Disallow: /
