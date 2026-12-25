@@ -1,5 +1,5 @@
 // Small motions: a ball of yarn rolls along the trajectory on the hero map, unrolling it as it
-// goes; the cat turns its head to watch it (or your pointer), blinks, and hops when clicked.
+// goes; a satellite circles the globe; the cat turns its head to watch it (or your pointer), blinks, and hops when clicked.
 // Divider lines draw themselves when reached.
 // Skipped entirely for visitors who ask their system for reduced motion.
 (function () {
@@ -52,6 +52,17 @@
     line.setAttribute("stroke-dasharray", "0 4 " + Math.max(0, s - 4).toFixed(1) + " 999");
   }
 
+  // The satellite circles the globe on a tilted orbit and disappears behind it.
+  var satellite = live.querySelector(".satellite");
+  function orbit(now) {
+    var a = now / 14 * 2 * Math.PI, tilt = 0.42;
+    var u = 92 * Math.cos(a), v = 20 * Math.sin(a);
+    var x = u * Math.cos(tilt) - v * Math.sin(tilt), y = u * Math.sin(tilt) + v * Math.cos(tilt);
+    var hidden = v < 0 && Math.hypot(x, y) < 70;
+    satellite.setAttribute("opacity", hidden ? 0 : 1);
+    satellite.setAttribute("transform", "translate(" + (360 + x).toFixed(1) + " " + (105 + y).toFixed(1) + ") rotate(24)");
+  }
+
   // The pointer, if it moved lately, in the drawing's coordinates.
   function point(e) {
     var r = live.getBoundingClientRect();
@@ -93,6 +104,7 @@
     if (!visible) return;
     clock += Math.min(gap, 100) / 1000;
     roll();
+    orbit(clock);
     watch();
   }
   requestAnimationFrame(frame);
