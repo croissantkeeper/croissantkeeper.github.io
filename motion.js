@@ -8,6 +8,11 @@
 
   // ---------- divider lines ----------
   if (window.IntersectionObserver) {
+    var goodbye = document.querySelector(".goodbye");
+    if (goodbye) new IntersectionObserver(function (entries) {
+      goodbye.classList.toggle("seen", entries[entries.length - 1].isIntersecting);
+    }, { threshold: 1 }).observe(goodbye);
+
     var drawn = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;

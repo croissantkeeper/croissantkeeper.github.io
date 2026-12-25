@@ -35,6 +35,10 @@ body {
 /* ---------- type ---------- */
 h1 { font-family: var(--serif); font-size: 2.3rem; font-weight: 400; letter-spacing: .01em; margin: .2rem 0 2rem; text-align: center; }
 .greeting { font-size: 1.2rem; }
+/* waves hello twice when the page opens */
+.hello-paw { width: 1.15em; height: 1.15em; margin-left: .1em; vertical-align: -.16em; fill: var(--seal); transform: rotate(12deg); transform-origin: 50% 100%; animation: wave .7s ease-in-out 1s 2; }
+@keyframes wave { 0%, 100% { transform: rotate(12deg); } 30% { transform: rotate(-14deg); } 70% { transform: rotate(30deg); } }
+@media (prefers-reduced-motion: reduce) { .hello-paw { animation: none !important; } }
 
 h2 {
   font-family: var(--mono); font-weight: 400; font-size: 1rem; text-transform: lowercase;
@@ -217,7 +221,11 @@ ul.shares.scrolls::-webkit-scrollbar { display: none; }
 /* ---------- footer ---------- */
 footer { margin-top: 3.5rem; text-align: center; font-family: var(--mono); font-weight: 300; font-size: .75rem; color: var(--muted); }
 .foot-sketch { display: block; width: 15rem; height: auto; margin: 0 auto 1rem; }
-.foot-note { max-width: 26rem; margin: 0 auto 1.8rem; text-wrap: balance; font-size: .8rem; color: var(--ink); }
+.visitors-thanks { margin: .4rem 0 0; text-align: center; text-wrap: balance; font-family: var(--mono); font-weight: 300; font-size: .8rem; }
+.goodbye { margin: 0 0 2rem; text-wrap: balance; font-family: var(--serif); font-weight: 400; font-size: 1.1rem; color: var(--ink); }
+/* this paw waves when the ending scrolls into view (motion.js) */
+.goodbye .hello-paw { animation-name: none; }
+.goodbye.seen .hello-paw { animation-name: wave; animation-delay: .4s; }
 .foot-sketch .axis { font-size: 8.5px; fill: var(--muted); }
 
 /* ---------- note pages (note.html) ---------- */
