@@ -59,13 +59,32 @@
     return d;
   }
 
+  // A scalloped picture frame with a paw print in each corner, hung from a nail by a piece of yarn.
+  function frame(svg) {
+    function side(n, dx, dy) {
+      var d = "";
+      while (n--) d += (dx ? "a16 9" : "a9 16") + " 0 0 1 " + dx + " " + dy;
+      return d;
+    }
+    var g = add(svg, "g", { "class": "frame" });
+    add(g, "path", { "class": "yarn", d: "M190 -14C240 -28 312 -46 359 -64C410 -44 480 -30 530 -14" });
+    add(g, "path", { "class": "yarn", d: "M359 -64C348 -78 336 -66 359 -62C384 -72 376 -80 359 -64M358 -62C352 -54 350 -48 345 -44M361 -62C366 -54 372 -50 374 -42" });
+    add(g, "circle", { "class": "nail", cx: 360, cy: -63, r: 4 });
+    add(g, "path", { "class": "wood", d: "M-8 -8" + side(23, 32, 0) + side(11, 0, 32) + side(23, -32, 0) + side(11, 0, -32) + "z" });
+    add(g, "rect", { "class": "mat", x: 1, y: 1, width: 718, height: 334, rx: 20 });
+    [[27, 27, -40], [693, 27, 40], [27, 309, -140], [693, 309, 140]].forEach(function (c) {
+      add(g, "use", { "class": "paw", href: "#paw", transform: "translate(" + c[0] + " " + c[1] + ") rotate(" + c[2] + ") scale(1.2) translate(-10 -11)" });
+    });
+  }
+
   function draw(places, note) {
     var countries = {};
     places.forEach(function (p) { countries[p.country] = 1; });
     var n = Object.keys(countries).length;
     var caption = "visitors from " + n + (n === 1 ? " country or region" : " countries and regions");
 
-    var svg = add(box, "svg", { viewBox: "0 0 720 330", role: "img", "aria-label": "World map: " + caption });
+    var svg = add(box, "svg", { viewBox: "-20 -78 760 434", role: "img", "aria-label": "World map: " + caption });
+    frame(svg);
     var grid = "";
     [-120, -60, 0, 60, 120].forEach(function (lon) { grid += line([lon, -58], [lon, 84]); });
     [-30, 0, 30, 60].forEach(function (lat) { grid += line([-180, lat], [180, lat]); });

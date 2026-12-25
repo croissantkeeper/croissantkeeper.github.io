@@ -148,6 +148,18 @@ ul.shares li { margin-bottom: 1.05rem; line-height: 1.5; }
 ul.shares li:last-child { margin-bottom: 0; }
 ul.shares .desc { display: block; margin-top: .25rem; color: var(--muted); font-family: var(--mono); font-weight: 300; font-size: .8rem; }
 
+/* two entries at a time, the rest scroll (shares.js) */
+ul.shares.scrolls { box-sizing: border-box; position: relative; overflow-y: auto; scrollbar-width: none; scroll-snap-type: y proximity; }
+ul.shares.scrolls li { scroll-snap-align: start; }
+/* only while an entry is cut off at the top */
+ul.shares.cut { -webkit-mask-image: linear-gradient(transparent, #000 1.2rem); mask-image: linear-gradient(transparent, #000 1.2rem); }
+ul.shares.scrolls::-webkit-scrollbar { display: none; }
+.more { display: flex; align-items: center; gap: .4rem; margin: .7rem 0 -.5rem auto; padding: .3rem 0; border: 0; background: none; color: var(--red); font-family: var(--mono); font-weight: 300; font-size: .75rem; cursor: pointer; }
+.more svg { width: 11px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.more:hover svg { transform: translateY(2px); }
+.more.up svg { transform: rotate(180deg); }
+@media print { ul.shares.scrolls { height: auto !important; -webkit-mask-image: none; mask-image: none; } .more { display: none; } }
+
 /* ---------- brand icons ---------- */
 .icon { width: 1em; height: 1em; fill: currentColor; vertical-align: -.12em; margin-right: .35em; }
 .links { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
@@ -171,11 +183,6 @@ ul.shares .desc { display: block; margin-top: .25rem; color: var(--muted); font-
 }
 /* reading & thoughts: a plain index card */
 .reading { border: 1px solid #d3c9b0; border-top: 4px double var(--gold); padding: 1.8rem 1.8rem 2rem; background: #f8f4e8; }
-/* tutorials: map-grid paper */
-.tutorials {
-  border: 1px dashed var(--muted); padding: 1.8rem 1.8rem 2rem;
-  background: repeating-linear-gradient(90deg, transparent 0 19px, rgba(139,132,117,.13) 19px 20px), repeating-linear-gradient(transparent 0 19px, rgba(139,132,117,.13) 19px 20px), var(--panel);
-}
 .tag {
   margin-left: auto; letter-spacing: 0; transform: rotate(2deg);
   background: #fbf8ef; padding: .5rem .9rem .6rem; font-family: var(--mono); font-weight: 300; font-size: .75rem;
@@ -184,14 +191,20 @@ ul.shares .desc { display: block; margin-top: .25rem; color: var(--muted); font-
 .tag a { background-image: none; color: var(--red); }
 
 /* ---------- visitor map ---------- */
-#visitors { margin-top: 3.5rem; text-align: center; }
+#visitors { max-width: 34rem; margin: 3rem auto 0; text-align: center; }
 #visitors svg { display: block; width: 100%; height: auto; }
+.frame path, .frame rect, .frame circle { stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; filter: url(#rough); }
+.frame .wood { fill: #e7d8b9; }
+.frame .mat { fill: #fbf8ef; }
+.frame .nail { fill: var(--ink); }
+.frame .yarn { fill: none; stroke: var(--red); stroke-width: 1.8; }
+.frame .paw { fill: var(--seal); }
 #visitors-note { margin: .5rem 0 0; text-align: center; font-family: var(--mono); font-weight: 300; font-size: .75rem; color: var(--muted); }
 
 /* the cat sits in front of the map, or by itself when the map cannot load */
-.map-cat { display: block; width: 5.2rem; margin: 3.5rem auto 0; overflow: visible; position: relative; cursor: pointer; }
-#visitors:not([hidden]) + .map-cat { margin-top: -2.9rem; }
-@media (max-width: 600px) { .map-cat { width: 3.9rem; } #visitors:not([hidden]) + .map-cat { margin-top: -1.5rem; } }
+.map-cat { display: block; width: 8rem; margin: 3.5rem auto 0; overflow: visible; position: relative; cursor: pointer; }
+#visitors:not([hidden]) + .map-cat { margin-top: -4.4rem; }
+@media (max-width: 600px) { .map-cat { width: 5.8rem; } #visitors:not([hidden]) + .map-cat { margin-top: -3rem; } }
 .map-head { transform-origin: 105px 134px; }
 .motion .map-head { animation: gaze 11s ease-in-out infinite; }
 @keyframes gaze { 0%, 12%, 100% { transform: rotate(-7deg); } 40%, 62% { transform: rotate(7deg); } 80% { transform: rotate(1deg); } }
@@ -203,7 +216,9 @@ ul.shares .desc { display: block; margin-top: .25rem; color: var(--muted); font-
 
 /* ---------- footer ---------- */
 footer { margin-top: 3.5rem; text-align: center; font-family: var(--mono); font-weight: 300; font-size: .75rem; color: var(--muted); }
-.foot-sketch { display: block; width: 11.5rem; height: auto; margin: 0 auto .8rem; }
+.foot-sketch { display: block; width: 15rem; height: auto; margin: 0 auto 1rem; }
+.foot-note { max-width: 26rem; margin: 0 auto 1.8rem; text-wrap: balance; font-size: .8rem; color: var(--ink); }
+.foot-sketch .axis { font-size: 8.5px; fill: var(--muted); }
 
 /* ---------- note pages (note.html) ---------- */
 article { margin-top: 2rem; }
