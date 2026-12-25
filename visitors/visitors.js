@@ -2,7 +2,7 @@
 // The counting is done by worker.js, which runs on Cloudflare; setup steps are in README.md.
 // Until ENDPOINT is filled in, the public page shows no map and counts nothing.
 (function () {
-  var ENDPOINT = ""; // e.g. "https://visitors.<your-name>.workers.dev"
+  var ENDPOINT = "https://visitors.caiying2001.workers.dev";
 
   var box = document.getElementById("visitors");
   if (!box) return;
