@@ -156,8 +156,8 @@ ul.shares .desc { display: block; margin-top: .25rem; color: var(--muted); font-
 ul.shares li:has(.shot) { display: flow-root; }
 ul.shares .shot { display: block; margin: .3rem .25rem .7rem; padding: 4px; border: 0; background: #fbf8ef; box-shadow: 0 1px 3px rgba(42, 39, 35, .22); transform: rotate(-.7deg); }
 ul.shares li:nth-child(even) .shot { transform: rotate(.6deg); }
-.shot img, .shot svg { display: block; width: 100%; height: auto; aspect-ratio: 13 / 5; object-fit: cover; }
-.shot img { filter: sepia(.25) saturate(.85); transition: filter .4s; }
+.shot img, .shot svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.shot img { filter: sepia(.08) saturate(.9) brightness(.98); transition: filter .4s; }
 .shot:hover img { filter: none; }
 
 /* a pencil doodle under each study note */
