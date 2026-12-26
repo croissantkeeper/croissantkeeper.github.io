@@ -23,7 +23,12 @@
       return items[b].getBoundingClientRect().bottom - items[a].getBoundingClientRect().top;
     }
     function fit() {
-      var height = span(0, SHOWN - 1);
+// tall enough for the last stop too; if the next entry would then peek in at the top stop, push it down
+      var edge = items[SHOWN - 1];
+      edge.style.marginBottom = "";
+      var first = span(0, SHOWN - 1), height = Math.max(first, span(extra, items.length - 1));
+      var gap = items[SHOWN].getBoundingClientRect().top - edge.getBoundingClientRect().bottom;
+      if (height - first > gap) edge.style.marginBottom = height - first + "px";
       list.style.height = height + "px";
       // room at the end, so the last stop also starts with a whole entry
       list.style.paddingBottom = Math.max(0, height - span(extra, items.length - 1)) + "px";

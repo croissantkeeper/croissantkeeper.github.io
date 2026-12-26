@@ -152,6 +152,17 @@ ul.shares li { margin-bottom: 1.05rem; line-height: 1.5; }
 ul.shares li:last-child { margin-bottom: 0; }
 ul.shares .desc { display: block; margin-top: .25rem; color: var(--muted); font-family: var(--mono); font-weight: 300; font-size: .8rem; }
 
+/* a small picture above each project, like an old photo; full colour on hover */
+ul.shares li:has(.shot) { display: flow-root; }
+ul.shares .shot { display: block; margin: .3rem .25rem .7rem; padding: 4px; border: 0; background: #fbf8ef; box-shadow: 0 1px 3px rgba(42, 39, 35, .22); transform: rotate(-.7deg); }
+ul.shares li:nth-child(even) .shot { transform: rotate(.6deg); }
+.shot img, .shot svg { display: block; width: 100%; height: auto; aspect-ratio: 13 / 5; object-fit: cover; }
+.shot img { filter: sepia(.45) saturate(.75); transition: filter .4s; }
+.shot:hover img { filter: none; }
+
+/* a pencil doodle under each study note */
+.doodle { display: block; width: 100%; max-width: 15rem; height: auto; margin: .6rem 0 0; stroke-width: 1.1; opacity: .8; }
+
 /* two entries at a time, the rest scroll (shares.js) */
 ul.shares.scrolls { box-sizing: border-box; position: relative; overflow-y: auto; scrollbar-width: none; scroll-snap-type: y proximity; }
 ul.shares.scrolls li { scroll-snap-align: start; }
