@@ -157,7 +157,7 @@ ul.shares li:has(.shot) { display: flow-root; }
 ul.shares .shot { display: block; margin: .3rem .25rem .7rem; padding: 4px; border: 0; background: #fbf8ef; box-shadow: 0 1px 3px rgba(42, 39, 35, .22); transform: rotate(-.7deg); }
 ul.shares li:nth-child(even) .shot { transform: rotate(.6deg); }
 .shot img, .shot svg { display: block; width: 100%; height: auto; aspect-ratio: 13 / 5; object-fit: cover; }
-.shot img { filter: sepia(.45) saturate(.75); transition: filter .4s; }
+.shot img { filter: sepia(.25) saturate(.85); transition: filter .4s; }
 .shot:hover img { filter: none; }
 
 /* a pencil doodle under each study note */
@@ -173,6 +173,17 @@ ul.shares.scrolls::-webkit-scrollbar { display: none; }
 .more svg { width: 11px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
 .more:hover svg { transform: translateY(2px); }
 .more.up svg { transform: rotate(180deg); }
+/* wide screens: entries side by side, and the rest scroll sideways */
+@media (min-width: 601px) {
+  ul.shares { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1.8rem; }
+  ul.shares li { margin: 0; }
+  ul.shares.scrolls { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 1.8rem) / 2); overflow: auto hidden; scroll-snap-type: x proximity; }
+  ul.shares.cut { -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.2rem); mask-image: linear-gradient(90deg, transparent, #000 1.2rem); }
+  .more svg { transform: rotate(-90deg); }
+  .more:hover svg { transform: translateX(2px) rotate(-90deg); }
+  .more.up svg { transform: rotate(90deg); }
+}
+@media print { ul.shares.scrolls { display: block; } }
 @media print { ul.shares.scrolls { height: auto !important; -webkit-mask-image: none; mask-image: none; } .more { display: none; } }
 
 /* ---------- brand icons ---------- */
@@ -180,7 +191,7 @@ ul.shares.scrolls::-webkit-scrollbar { display: none; }
 .links { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
 
 /* ---------- modules: one card per kind of content, each with its own paper ---------- */
-.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.4rem; margin-top: 1.4rem; }
+.modules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; margin-top: 1.4rem; }
 .module { background: var(--panel) padding-box; padding: 1.1rem 1.3rem 1.4rem; border: 12px solid transparent; }
 .module h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .9rem; color: var(--ink); }
 .module h3 svg { width: 24px; height: 24px; flex-shrink: 0; }

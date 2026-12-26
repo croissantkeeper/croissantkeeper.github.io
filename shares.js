@@ -1,7 +1,9 @@
-// Notes & shares: each card shows its first two entries, and the rest scroll inside the card.
+// Notes & shares: each card shows its first two entries, and the rest scroll inside the card:
+// sideways on wide screens, where entries sit side by side, and downwards on phones.
 // Cards with two entries or fewer stay as they are. Without JavaScript every entry shows.
 (function () {
   var SHOWN = 2;
+  var wide = matchMedia("(min-width: 601px)"); // same width as in style.css
   var still = matchMedia("(prefers-reduced-motion: reduce)");
 
   document.querySelectorAll("ul.shares").forEach(function (list) {
@@ -23,33 +25,36 @@
       return items[b].getBoundingClientRect().bottom - items[a].getBoundingClientRect().top;
     }
     function fit() {
-// tall enough for the last stop too; if the next entry would then peek in at the top stop, push it down
-      var edge = items[SHOWN - 1];
-      edge.style.marginBottom = "";
-      var first = span(0, SHOWN - 1), height = Math.max(first, span(extra, items.length - 1));
-      var gap = items[SHOWN].getBoundingClientRect().top - edge.getBoundingClientRect().bottom;
-      if (height - first > gap) edge.style.marginBottom = height - first + "px";
-      list.style.height = height + "px";
-      // room at the end, so the last stop also starts with a whole entry
-      list.style.paddingBottom = Math.max(0, height - span(extra, items.length - 1)) + "px";
+      var all = Array.prototype.slice.call(items);
+      all.forEach(function (li) { li.style.minHeight = ""; });
+      list.style.height = "";
+      if (!wide.matches) {
+        // every entry gets the height of the tallest, so each stop shows exactly two whole entries
+        var tallest = Math.max.apply(null, all.map(function (li) { return li.getBoundingClientRect().height; }));
+        all.forEach(function (li) { li.style.minHeight = tallest + "px"; });
+        list.style.height = span(0, SHOWN - 1) + "px";
+      }
       update();
     }
-    // entries not fully in view yet, further down
+    function start(li) { return wide.matches ? li.offsetLeft : li.offsetTop; }
+    function end(li) { return start(li) + (wide.matches ? li.offsetWidth : li.offsetHeight); }
+    function at() { return wide.matches ? list.scrollLeft : list.scrollTop; }
+    // entries not fully in view yet, further on
     function ahead() {
-      var bottom = list.scrollTop + list.clientHeight;
-      return Array.prototype.filter.call(items, function (li) { return li.offsetTop + li.offsetHeight > bottom + 3; });
+      var edge = at() + (wide.matches ? list.clientWidth : list.clientHeight);
+      return Array.prototype.filter.call(items, function (li) { return end(li) > edge + 3; });
     }
     function update() {
       var left = ahead().length;
       list.classList.toggle("cut", !Array.prototype.some.call(items, function (li) {
-        return Math.abs(li.offsetTop - list.scrollTop) < 4;
+        return Math.abs(start(li) - at()) < 4;
       }));
       more.classList.toggle("up", !left);
-      more.firstChild.textContent = left ? left + " more" : "back up";
+      more.firstChild.textContent = left ? left + " more" : wide.matches ? "back to the first" : "back up";
     }
     more.addEventListener("click", function () {
-      var next = ahead()[0];
-      list.scrollTo({ top: next ? next.offsetTop : 0, behavior: still.matches ? "auto" : "smooth" });
+      var next = ahead()[0], to = next ? start(next) : 0;
+      list.scrollTo({ left: wide.matches ? to : 0, top: wide.matches ? 0 : to, behavior: still.matches ? "auto" : "smooth" });
     });
     list.addEventListener("scroll", update, { passive: true });
     new ResizeObserver(fit).observe(list.parentNode);
