@@ -62,3 +62,37 @@
     fit();
   });
 })();
+
+// Moving pictures: the clips on screen take turns, one at a time, and pointing at one starts it.
+// Visitors who ask for less motion see still pictures.
+(function () {
+  if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var clips = Array.from(document.querySelectorAll(".shot video")), seen = [], now = null;
+
+  function play(clip) {
+    if (now && now !== clip) now.pause();
+    now = clip;
+    if (!clip) return;
+    var started = clip.play();
+    if (started) started.catch(function () {}); // refused or interrupted: the picture stays still
+  }
+
+  var watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      seen = seen.filter(function (v) { return v !== e.target; });
+      if (e.intersectionRatio >= 0.6) seen.push(e.target);
+    });
+    seen.sort(function (a, b) { return clips.indexOf(a) - clips.indexOf(b); });
+    if (seen.indexOf(now) < 0) play(seen[0] || null);
+  }, { threshold: [0, 0.6] });
+
+  clips.forEach(function (clip) {
+    watcher.observe(clip);
+    clip.addEventListener("ended", function () {
+      if (clip === now) play(seen[(seen.indexOf(clip) + 1) % seen.length] || null);
+    });
+    clip.closest("li").addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "mouse" && seen.indexOf(clip) >= 0 && clip !== now) play(clip);
+    });
+  });
+})();

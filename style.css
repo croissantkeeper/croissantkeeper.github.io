@@ -159,9 +159,9 @@ ul.shares .ja { white-space: nowrap; font-family: "Hiragino Mincho ProN", "Yu Mi
 ul.shares li:has(.shot) { display: flow-root; }
 ul.shares .shot { display: block; margin: .3rem .25rem .7rem; padding: 4px; border: 0; background: #fbf8ef; box-shadow: 0 1px 3px rgba(42, 39, 35, .22); transform: rotate(-.7deg); }
 ul.shares li:nth-child(even) .shot { transform: rotate(.6deg); }
-.shot img, .shot svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.shot img { filter: sepia(.08) saturate(.9) brightness(.98); transition: filter .4s; }
-.shot:hover img { filter: none; }
+.shot img, .shot video, .shot svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.shot img, .shot video { filter: sepia(.08) saturate(.9) brightness(.98); transition: filter .4s; }
+.shot:hover img, .shot:hover video { filter: none; }
 
 /* a pencil doodle under each study note */
 .doodle { display: block; width: 100%; max-width: 15rem; height: auto; margin: .6rem 0 0; stroke-width: 1.1; opacity: .8; }
@@ -273,3 +273,12 @@ article blockquote { margin-left: 0; padding-left: 1rem; border-left: 2px solid 
   h2 { flex-wrap: wrap; }
   .tag { padding: .4rem .6rem; font-size: .68rem; white-space: nowrap; }
 }
+
+/* The hand-drawn rainfall picture: rain falls, and the signal runs between the towers */
+.shot .beam { animation: beam 1.2s linear infinite; }
+.shot .rain { animation: rain 1.8s linear infinite; }
+.shot .rain + .rain { animation-delay: -.6s; }
+.shot .rain + .rain + .rain { animation-delay: -1.2s; }
+@keyframes beam { to { stroke-dashoffset: -18; } }
+@keyframes rain { from { transform: translate(3px, -9px); opacity: 0; } 25%, 70% { opacity: 1; } to { transform: translate(-5px, 15px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .shot .beam, .shot .rain { animation: none; } }
