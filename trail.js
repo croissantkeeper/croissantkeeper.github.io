@@ -65,9 +65,18 @@
       window.scrollTo({ top: targets[i], behavior: calm ? "auto" : "smooth" });
       sections[i].setAttribute("tabindex", "-1");
       sections[i].focus({ preventScroll: true });
-      history.replaceState(null, "", a.getAttribute("href"));
     });
   });
+
+  // Visitors arriving from elsewhere start at the top, even if the link they were given
+  // ends in "#notes". Reloading, going back, and new tabs opened from this page are left alone.
+  var nav = performance.getEntriesByType("navigation")[0];
+  if (location.hash && (!nav || nav.type === "navigate") && document.referrer.indexOf(location.origin + location.pathname) !== 0) {
+    history.replaceState(null, "", location.pathname + location.search);
+    var top = function () { window.scrollTo({ top: 0, behavior: "instant" }); };
+    top();
+    window.addEventListener("load", top);
+  }
 
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", measure);
