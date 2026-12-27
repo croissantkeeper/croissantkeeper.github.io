@@ -98,7 +98,7 @@ a:hover { color: var(--red); background-image: linear-gradient(var(--red), var(-
 /* ---------- trail: section navigation ---------- */
 h1:focus, h2:focus { outline: none; }
 h2 { scroll-margin-top: 1.5rem; }
-.trail a { font-family: var(--mono); font-weight: 300; font-size: .74rem; color: var(--muted); background-image: none; }
+.trail a { font-family: var(--mono); font-weight: 500; font-size: .76rem; color: #675f52; background-image: none; }
 .trail a:hover, .trail a[aria-current] { color: var(--ink); }
 /* narrow screens: a row of icons under the name, like a map legend */
 .trail { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.3rem; margin: -1.4rem 0 2.2rem; }
@@ -152,6 +152,9 @@ ul.shares li { margin-bottom: 1.05rem; line-height: 1.5; }
 ul.shares li:last-child { margin-bottom: 0; }
 ul.shares .desc { display: block; margin-top: .25rem; color: var(--muted); font-family: var(--mono); font-weight: 300; font-size: .8rem; }
 
+/* a name in its original language, inside a description */
+ul.shares .ja { white-space: nowrap; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif; font-weight: 400; }
+
 /* a small picture above each project, like an old photo; full colour on hover */
 ul.shares li:has(.shot) { display: flow-root; }
 ul.shares .shot { display: block; margin: .3rem .25rem .7rem; padding: 4px; border: 0; background: #fbf8ef; box-shadow: 0 1px 3px rgba(42, 39, 35, .22); transform: rotate(-.7deg); }
@@ -193,7 +196,7 @@ ul.shares.scrolls::-webkit-scrollbar { display: none; }
 /* ---------- modules: one card per kind of content, each with its own paper ---------- */
 .modules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; margin-top: 1.4rem; }
 .module { background: var(--panel) padding-box; padding: 1.1rem 1.3rem 1.4rem; border: 12px solid transparent; }
-.module h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .9rem; color: var(--ink); }
+.module h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .9rem; color: var(--ink); font-weight: 600; font-size: .92rem; }
 .module h3 svg { width: 24px; height: 24px; flex-shrink: 0; }
 /* projects: stitched parchment */
 .projects {
