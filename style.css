@@ -172,22 +172,26 @@ ul.shares.scrolls li { scroll-snap-align: start; }
 /* only while an entry is cut off at the top */
 ul.shares.cut { -webkit-mask-image: linear-gradient(transparent, #000 1.2rem); mask-image: linear-gradient(transparent, #000 1.2rem); }
 ul.shares.scrolls::-webkit-scrollbar { display: none; }
-.more { display: flex; align-items: center; gap: .4rem; margin: .7rem 0 -.5rem auto; padding: .3rem 0; border: 0; background: none; color: var(--red); font-family: var(--mono); font-weight: 300; font-size: .75rem; cursor: pointer; }
-.more svg { width: 11px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
-.more:hover svg { transform: translateY(2px); }
-.more.up svg { transform: rotate(180deg); }
+/* page numbers: the current one is circled in red pencil */
+.pager { display: flex; justify-content: flex-end; align-items: center; margin: .7rem -.4rem -.6rem 0; }
+.pager button { position: relative; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; padding: 0; border: 0; background: none; color: var(--muted); font-family: var(--mono); font-weight: 400; font-size: .78rem; cursor: pointer; transition: color .2s; }
+.pager button:hover, .pager [aria-current] { color: var(--red); }
+.pager button:disabled { color: var(--muted); opacity: .35; cursor: default; }
+.pager svg { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.pager .prev svg, .pager .next svg { width: 14px; height: 12px; }
+.pager .prev svg { transform: scaleX(-1); }
+.pager .page svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke-dasharray: 90; stroke-dashoffset: 90; opacity: 0; }
+.pager [aria-current] svg { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .4s ease-out; }
+@media (prefers-reduced-motion: reduce) { .pager svg { transition: none !important; } }
 /* wide screens: entries side by side, and the rest scroll sideways */
 @media (min-width: 601px) {
   ul.shares { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1.8rem; }
   ul.shares li { margin: 0; }
   ul.shares.scrolls { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 1.8rem) / 2); overflow: auto hidden; scroll-snap-type: x proximity; }
   ul.shares.cut { -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.2rem); mask-image: linear-gradient(90deg, transparent, #000 1.2rem); }
-  .more svg { transform: rotate(-90deg); }
-  .more:hover svg { transform: translateX(2px) rotate(-90deg); }
-  .more.up svg { transform: rotate(90deg); }
 }
 @media print { ul.shares.scrolls { display: block; } }
-@media print { ul.shares.scrolls { height: auto !important; -webkit-mask-image: none; mask-image: none; } .more { display: none; } }
+@media print { ul.shares.scrolls { height: auto !important; -webkit-mask-image: none; mask-image: none; } .pager { display: none; } }
 
 /* ---------- brand icons ---------- */
 .icon { width: 1em; height: 1em; fill: currentColor; vertical-align: -.12em; margin-right: .35em; }

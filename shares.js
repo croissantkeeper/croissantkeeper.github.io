@@ -1,5 +1,6 @@
 // Notes & shares: each card shows its first two entries, and the rest scroll inside the card:
 // sideways on wide screens, where entries sit side by side, and downwards on phones.
+// Page numbers under the card jump to any pair; with an odd count the last page repeats one entry.
 // Cards with two entries or fewer stay as they are. Without JavaScript every entry shows.
 (function () {
   var SHOWN = 2;
@@ -15,11 +16,26 @@
     list.setAttribute("role", "list");
     list.setAttribute("aria-label", list.parentNode.querySelector("h3").textContent.trim());
 
-    var more = document.createElement("button");
-    more.type = "button";
-    more.className = "more";
-    more.innerHTML = '<span></span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1.500C5.600 5 6.300 8 6 12M2 8.500L6 12.300L10 8"/></svg>';
-    list.after(more);
+    var pages = Math.ceil(items.length / SHOWN), now = 0, goal = -1; // goal: the page a click is scrolling to
+    var pager = document.createElement("nav"), arrow = '<svg viewBox="0 0 14 12" aria-hidden="true"><path d="M1.500 6C5 5.600 8 6.300 12 6M8.500 2L12.300 6L8 10"/></svg>';
+    pager.className = "pager";
+    pager.setAttribute("aria-label", list.getAttribute("aria-label") + " pages");
+    function button(name, label, inside, go) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = name;
+      b.setAttribute("aria-label", label);
+      b.innerHTML = inside;
+      b.addEventListener("click", go);
+      pager.append(b);
+      return b;
+    }
+    var back = button("prev", "Previous page", arrow, function () { turn(now - 1); });
+    var numbers = Array.from({ length: pages }, function (_, p) {
+      return button("page", "Page " + (p + 1), '<svg viewBox="0 0 30 28" aria-hidden="true"><path d="M20 4C10 1 3 7 3 14S9 26 16 25S28 19 26 11S17 2 10 5"/></svg><span>' + (p + 1) + "</span>", function () { turn(p); });
+    });
+    var next = button("next", "Next page", arrow, function () { turn(now + 1); });
+    list.after(pager);
 
     function span(a, b) {
       return items[b].getBoundingClientRect().bottom - items[a].getBoundingClientRect().top;
@@ -37,26 +53,39 @@
       update();
     }
     function start(li) { return wide.matches ? li.offsetLeft : li.offsetTop; }
-    function end(li) { return start(li) + (wide.matches ? li.offsetWidth : li.offsetHeight); }
     function at() { return wide.matches ? list.scrollLeft : list.scrollTop; }
-    // entries not fully in view yet, further on
-    function ahead() {
-      var edge = at() + (wide.matches ? list.clientWidth : list.clientHeight);
-      return Array.prototype.filter.call(items, function (li) { return end(li) > edge + 3; });
-    }
+    // where a page starts
+    function top(p) { return start(items[Math.min(p * SHOWN, extra)]); }
     function update() {
-      var left = ahead().length;
       list.classList.toggle("cut", !Array.prototype.some.call(items, function (li) {
         return Math.abs(start(li) - at()) < 4;
       }));
-      more.classList.toggle("up", !left);
-      more.firstChild.textContent = left ? left + " more" : wide.matches ? "back to the first" : "back up";
+      if (goal >= 0 && Math.abs(top(goal) - at()) < 4) goal = -1; // arrived
+      if (goal < 0) {
+        // the page whose start is nearest
+        now = 0;
+        for (var p = 1; p < pages; p++) if (Math.abs(top(p) - at()) < Math.abs(top(now) - at())) now = p;
+      }
+      mark();
     }
-    more.addEventListener("click", function () {
-      var next = ahead()[0], to = next ? start(next) : 0;
+    function mark() {
+      numbers.forEach(function (b, p) {
+        if (p === now) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+      });
+      back.disabled = now === 0;
+      next.disabled = now === pages - 1;
+    }
+    function turn(p) {
+      goal = now = Math.max(0, Math.min(p, pages - 1));
+      mark();
+      var to = top(goal);
       list.scrollTo({ left: wide.matches ? to : 0, top: wide.matches ? 0 : to, behavior: still.matches ? "auto" : "smooth" });
-    });
+    }
     list.addEventListener("scroll", update, { passive: true });
+    // scrolling by hand takes over from a click
+    ["wheel", "touchstart", "keydown"].forEach(function (type) {
+      list.addEventListener(type, function () { goal = -1; }, { passive: true });
+    });
     new ResizeObserver(fit).observe(list.parentNode);
     if (document.fonts) document.fonts.ready.then(fit);
     fit();
